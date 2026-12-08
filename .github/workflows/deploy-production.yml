@@ -1,0 +1,14 @@
+name: Deploy production
+
+on:
+  push:
+    branches: [main]
+
+concurrency: deploy-production
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/_deploy.yml
+    with:
+      environment: production
+    secrets: inherit

@@ -1,0 +1,20 @@
+[Unit]
+Description=SmartStock API (sandbox)
+After=network.target
+
+[Service]
+User=smartstock
+Group=www-data
+WorkingDirectory=/var/www/smartstock/sandbox/app/backend
+EnvironmentFile=/var/www/smartstock/sandbox/.env
+RuntimeDirectory=smartstock
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0750
+ExecStart=/var/www/smartstock/sandbox/venv/bin/gunicorn config.wsgi:application --bind unix:/run/smartstock/sandbox.sock --umask 007 --workers 3 --access-logfile - --error-logfile -
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

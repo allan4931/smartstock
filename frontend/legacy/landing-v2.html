@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartStock – Run your business smarter</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0A'/%3E%3Cpath d='M7 20l9 4 9-4M7 15l9 4 9-4' stroke='%23FB923C' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 6l9 4-9 4-9-4z' fill='%23F97316'/%3E%3C/svg%3E">
+<script>(function(){var t="system";try{t=localStorage.getItem("ss-theme")||"system"}catch(e){}var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);var r=document.documentElement;r.setAttribute("data-theme",t);r.setAttribute("data-r",d?"dark":"light")})()</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--or:#F97316;--or2:#FB923C;--bg:#F8FAFC;--s1:#fff;--s2:#F1F5F9;--ink:#111827;--mut:#64748B;--line:#E2E8F0;--glass:rgba(255,255,255,.7);--ok:#16A34A;--warn:#D97706;--err:#DC2626;--glow:rgba(249,115,22,.18);--btn:#C2410C;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-r=dark]{--bg:#0A0A0A;--s1:#141414;--s2:#1C1C1C;--ink:#F5F5F5;--mut:#A3A3A3;--line:#2B2B2B;--glass:rgba(20,20,20,.65);--glow:rgba(249,115,22,.16);--btn:#EA580C}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Sora,Inter,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);backdrop-filter:blur(14px);z-index:40}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:800}.logo svg{width:30px;height:30px}.logo span{color:var(--mut);font-weight:600}
+.links{display:flex;gap:28px;margin:0 auto;font-size:15px;font-weight:500;color:var(--mut)}.links a:hover{color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.p{background:linear-gradient(135deg,var(--btn),#D97706);border-color:transparent;color:#fff;box-shadow:0 8px 24px -8px var(--or)}
+.btn.s{min-height:40px;padding:0 14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--s1)}
+.seg button{border:0;background:transparent;color:var(--mut);width:34px;height:32px;border-radius:9px;cursor:pointer;font-size:15px}.seg button[aria-pressed=true]{background:var(--s2);color:var(--ink)}
+#mb{display:none}
+@media(max-width:900px){.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:14px;padding:18px 20px;background:var(--s1);border-bottom:1px solid var(--line);margin:0}.links.o{display:flex}#mb{display:inline-flex}.tools{margin-left:auto}.hs{display:none}}
+section{padding:84px 0;position:relative}
+h2{font-size:clamp(28px,4.2vw,42px);margin-bottom:14px;max-width:20ch}.lead{color:var(--mut);font-size:18px;max-width:58ch;margin:0}
+.hero{padding:56px 0 72px;background:radial-gradient(60% 50% at 80% 0,var(--glow),transparent),radial-gradient(40% 40% at 0 30%,rgba(251,191,36,.08),transparent)}
+.hg{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:800}.hero p{font-size:19px;color:var(--mut);margin:20px 0 28px;max-width:46ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-marquee{margin-bottom:30px}
+.hero-marquee-viewport{overflow:hidden;border-block:1px solid rgba(249,115,22,.16);background:rgba(249,115,22,.035);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.hero-marquee-track{display:flex;width:max-content;animation:hero-marquee-scroll 180s linear infinite;will-change:transform}
+.hero-marquee-copy{display:flex;align-items:center;flex:none;gap:0;padding:12px 48px 12px 0;color:var(--mut);font-size:13px;font-weight:600;line-height:1.5;white-space:nowrap}
+.hero-marquee-copy svg{width:14px;height:14px;flex:none;margin:0 18px;color:#F4A261;opacity:.72}
+@keyframes hero-marquee-scroll{to{transform:translateX(-50%)}}
+.hero-marquee-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:900px){.hg{grid-template-columns:1fr}}
+.stage{position:relative;padding:0 0 30px 0}
+.ph{border-radius:18px;background:linear-gradient(135deg,hsl(var(--h,25) 40% 22%),hsl(var(--h,25) 55% 38%));color:#fff;display:flex;align-items:flex-end;padding:16px;font-size:13px;min-height:200px;position:relative;overflow:hidden}
+.ph::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.25),transparent 55%)}
+.ph span{position:relative;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:8px;backdrop-filter:blur(6px)}
+.stage .ph{min-height:330px}
+.ui{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);font-size:13px}
+.stage .ui{position:absolute;left:-4%;right:12%;bottom:-6px}
+@media(max-width:900px){.stage .ui{left:0;right:0}}
+.gl{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px;padding:10px 14px;box-shadow:0 14px 34px -14px rgba(0,0,0,.5)}
+.fl{position:absolute;right:0;top:20px;width:170px}.fl2{position:absolute;right:16px;top:118px;width:150px}
+.fl small,.kp small{display:block;color:var(--mut);font-size:12px}.fl b,.kp b{font:700 20px Sora,sans-serif}
+.up{color:var(--ok);font-size:12px;font-weight:600}.dn{color:var(--err);font-size:12px;font-weight:600}
+.kps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.kp{background:var(--s2);border-radius:10px;padding:8px 10px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:90px}.bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(var(--or2),var(--or));transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.in .bars i,.bars.in i{transform:scaleY(1)}
+.r{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.r:last-child{border:0}
+.tg{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--s2)}.tg.w1{background:rgba(217,119,6,.18);color:var(--warn)}.tg.e1{background:rgba(220,38,38,.16);color:var(--err)}.tg.g1{background:rgba(22,163,74,.16);color:var(--ok)}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.sp.rev>:first-child{order:2}
+@media(max-width:900px){.sp{grid-template-columns:1fr;gap:28px}.sp.rev>:first-child{order:0}}
+ul.ck{list-style:none;padding:0;margin:20px 0 0}ul.ck li{padding:6px 0 6px 28px;position:relative;color:var(--mut)}ul.ck li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:8px;border-left:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(-45deg)}
+.alt{background:var(--s1);border-block:1px solid var(--line)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.bento>div{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px}.bento>div:nth-child(1),.bento>div:nth-child(6){grid-column:span 2}
+.bento>div:nth-child(1){background:linear-gradient(135deg,rgba(249,115,22,.16),var(--s1) 70%);border-color:rgba(249,115,22,.4)}
+.bento h3,.pb h3{font-size:18px;margin-bottom:6px}.bento p,.pb p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.bento>div:nth-child(n){grid-column:auto}.bento>div:nth-child(1){grid-column:span 2}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.bento>div:nth-child(1){grid-column:auto}}
+.pb{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:32px}.pb div{padding:18px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.pb{grid-template-columns:1fr}}
+.val{display:flex;flex-wrap:wrap;gap:12px 40px;color:var(--mut);font-weight:500;padding:26px 0;border-block:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}.stats .gl{padding:18px}.stats b{font:700 30px Sora,sans-serif;display:block}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}}
+.dark-s{background:#050505;color:#F5F5F5;background-image:radial-gradient(50% 60% at 90% 0,rgba(249,115,22,.22),transparent)}
+.dark-s .lead,.dark-s .mut{color:#A3A3A3}.dark-s .gl{background:rgba(255,255,255,.06);border-color:#2B2B2B;color:#F5F5F5}.dark-s small{color:#A3A3A3}
+.chat{display:grid;gap:10px}.chat .q{justify-self:end;background:var(--btn);color:#fff;padding:9px 14px;border-radius:14px 14px 4px 14px;max-width:85%}.chat .a{background:var(--s2);padding:10px 14px;border-radius:14px 14px 14px 4px;max-width:92%}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;position:relative}
+.steps li{counter-increment:s;padding:0 14px 0 0;position:relative}.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--or);color:#fff;font:700 15px Sora;margin-bottom:12px}
+.steps li::after{content:"";position:absolute;top:19px;left:46px;right:8px;height:2px;background:var(--line)}.steps li:last-child::after{display:none}
+.steps b{display:block}.steps span{color:var(--mut);font-size:14px}
+@media(max-width:800px){.steps{grid-template-columns:1fr;gap:22px}.steps li::after{display:none}}
+.ind{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}.ind .ph{min-height:190px}.ind b{font:700 18px Sora;position:relative}
+@media(max-width:800px){.ind{grid-template-columns:1fr 1fr}}@media(max-width:520px){.ind{grid-template-columns:1fr}}
+.tm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}@media(max-width:800px){.tm{grid-template-columns:1fr}}
+.tm figure{margin:0;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:22px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font-weight:700;color:var(--mut)}
+.bill{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--s1);margin-top:22px}.bill button{border:0;background:none;color:var(--mut);padding:9px 16px;border-radius:9px;font:600 14px Inter;cursor:pointer}.bill button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;align-items:stretch}@media(max-width:860px){.pl{grid-template-columns:1fr}}
+.pc{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}.pc.h{border-color:var(--or);box-shadow:0 20px 50px -26px var(--or)}
+.pr{font:800 40px Sora}.pr small{font:500 14px Inter;color:var(--mut)}.pc ul{flex:1}
+details{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}summary{font-weight:600;cursor:pointer}details p{color:var(--mut);margin:10px 0 0}
+.cta{border-radius:26px;padding:64px 28px;text-align:center;color:#fff;background:radial-gradient(60% 80% at 20% 0,rgba(249,115,22,.55),transparent),linear-gradient(135deg,#1A1008,#0A0A0A 60%,#2A1405);border:1px solid #2B2B2B}
+.cta h2{margin:0 auto 12px;max-width:18ch}.cta p{color:#D4D4D4;max-width:50ch;margin:0 auto 26px}
+footer{background:var(--s1);border-top:1px solid var(--line);padding:56px 0 28px;font-size:14px;color:var(--mut)}
+.fg{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:32px}.fg h4{margin:0 0 10px;color:var(--ink);font:700 14px Sora}.fg a,.fg .so{display:block;padding:4px 0}.fg a:hover{color:var(--ink)}.fg .so{opacity:.7}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}.fg>:first-child{grid-column:1/-1}}
+.nl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.nl input{flex:1;min-width:160px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit}
+.cp{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--s1);color:var(--ink);max-width:420px;padding:24px}dialog::backdrop{background:rgba(0,0,0,.7)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bars i{transition:none;transform:none}.hero-marquee-viewport{overflow-x:auto;mask-image:none}.hero-marquee-track{animation:none;will-change:auto}.hero-marquee-copy[aria-hidden=true]{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0A0A0A"/><path d="M7 20l9 4 9-4M7 15l9 4 9-4" stroke="#FB923C" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6l9 4-9 4-9-4z" fill="#F97316"/></symbol></svg>
+<header><div class="w nav">
+<a href="#top" class="logo" aria-label="SmartStock"><svg><use href="#lg"/></svg>Smart<span>Stock</span></a>
+<nav class="links" id="ln" aria-label="Main"><a href="#features">Features</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a><a href="#resources">Resources</a></nav>
+<div class="tools">
+<div class="seg" role="group" aria-label="Theme"><button data-t="light" aria-label="Light theme" title="Light">☀</button><button data-t="system" aria-label="System theme" title="System">⚙</button><button data-t="dark" aria-label="Dark theme" title="Dark">☾</button></div>
+<a href="/app/" class="btn s hs" data-a="Sign in">Sign in</a><a href="/app/?register=1" class="btn p s" data-a="Get started">Get started</a>
+<button class="btn s" id="mb" aria-label="Menu" aria-expanded="false">☰</button></div></div></header>
+
+<main id="top">
+<section class="hero">
+<div class="w"><div class="hero-marquee" id="hero-marquee"></div></div>
+<div class="w hg">
+<div><h1>Run your business smarter. Grow with confidence.</h1>
+<p>Take control of your inventory, sales, transactions and finances with one intelligent business management platform.</p>
+<div class="ctas"><a href="/app/?register=1" class="btn p" data-a="Get started free">Get started free</a><a href="#features" class="btn">Explore SmartStock</a></div></div>
+<div class="stage">
+<div class="ph" style="--h:25" role="img" aria-label="Photo slot: shop owner checking stock"><span>Photo slot: shop owner checking stock</span></div>
+<div class="gl fl"><small>Revenue (sample)</small><b>$<i class="cn" data-v="24180">0</i></b> <span class="up">+12.4%</span></div>
+<div class="gl fl2"><small>Low stock (sample)</small><b><i class="cn" data-v="12">0</i></b> <span class="dn">+3</span></div>
+<div class="ui" aria-label="Sample dashboard"><div class="kps"><div class="kp"><small>Orders</small><b>1,284</b></div><div class="kp"><small>Products</small><b>862</b></div><div class="kp"><small>Gross profit</small><b>$9.4k</b></div></div><div class="bars" data-b="35,48,40,62,55,74,68,90"></div></div>
+</div></div></section>
+
+<section style="padding:0"><div class="w"><div class="val"><span>Inventory</span><span>Point of sale</span><span>Double-entry accounting</span><span>Multi-branch</span><span>Role-based access</span><span>Offline sales</span></div></div></section>
+
+<section><div class="w"><h2>Most businesses lose money in the gaps</h2><p class="lead">Spreadsheets and memory leave blind spots. These are the ones SmartStock closes.</p>
+<div class="pb">
+<div><h3>Poor inventory visibility</h3><p>Every movement is recorded, so you always know what is on hand.</p></div>
+<div><h3>Missing transaction records</h3><p>Sales, purchases and payments land in one history with a reference.</p></div>
+<div><h3>Uncontrolled expenses</h3><p>Categorised spending shows where money actually goes.</p></div>
+<div><h3>Unclear profitability</h3><p>Profit includes cost of goods sold, not just sales minus purchases.</p></div>
+<div><h3>Difficulty managing employees</h3><p>Invite staff and give each person only the access they need.</p></div>
+<div><h3>Poor financial reporting</h3><p>Reports come from real accounting records and export to PDF or CSV.</p></div></div></div></section>
+
+<section id="features" class="alt"><div class="w"><h2>One platform for the whole business</h2><p class="lead">Every module reads from the same records.</p>
+<div class="bento">
+<div><h3>Inventory management</h3><p>Products, categories, stock in and out, adjustments and a traceable history across branches.</p></div>
+<div><h3>Point of sale</h3><p>Barcode search, split payments, receipts.</p></div>
+<div><h3>Transactions</h3><p>One searchable ledger of money in and out.</p></div>
+<div><h3>Accounting</h3><p>Double-entry books, trial balance, P&amp;L.</p></div>
+<div><h3>Customers</h3><p>Purchase history and balances.</p></div>
+<div><h3>Suppliers and employees</h3><p>Track what you owe suppliers and control who can do what in your team.</p></div>
+<div><h3>Analytics</h3><p>Trends and period comparisons.</p></div></div></div></section>
+
+<section><div class="w sp"><div class="ph" style="--h:200" role="img" aria-label="Photo slot: warehouse shelves"><span>Photo slot: warehouse stock management</span></div>
+<div><h2>Know what you have, always</h2><p class="lead">Receive stock, move it, adjust it and get warned before it runs out.</p>
+<ul class="ck"><li>Confirm goods receipts to update quantities</li><li>Log damaged, expired and lost goods with a reason</li><li>Low-stock alerts at your own minimum levels</li><li>Previous and new balance on every movement</li></ul>
+<div class="ui" style="margin-top:22px"><div class="r"><span>Olive oil 1L</span><span class="tg w1">4 left</span></div><div class="r"><span>Notebook A5</span><span class="tg w1">7 left</span></div><div class="r"><span>Phone charger</span><span class="tg e1">Out of stock</span></div><div class="note">Sample data</div></div></div></div></section>
+
+<section class="alt"><div class="w sp rev"><div><h2>Sales and payments, recorded once</h2><p class="lead">A completed sale reduces stock, records the payment, posts the accounting entries and creates a receipt together, or not at all.</p>
+<ul class="ck"><li>Cash, card, split and credit payments</li><li>Purchases and expenses in the same history</li><li>Refunds as controlled reversals, never silent edits</li></ul></div>
+<div class="ph" style="--h:35" role="img" aria-label="Photo slot: cashier at point of sale"><span>Photo slot: employee using point of sale</span></div></div></section>
+
+<section><div class="w sp"><div class="ui"><b>Profit and loss (sample)</b><div class="r"><span>Revenue</span><span>$24,180</span></div><div class="r"><span>Cost of goods sold</span><span>−$13,420</span></div><div class="r"><span>Gross profit</span><span class="up">$10,760</span></div><div class="r"><span>Expenses</span><span>−$4,310</span></div><div class="r"><b>Net profit</b><b>$6,450</b></div></div>
+<div><h2>Profit you can trust</h2><p class="lead">Reports are built from double-entry records with weighted-average inventory costing, so cost of goods sold and cash flow are accounted for properly.</p></div></div></section>
+
+<section class="dark-s"><div class="w"><h2>See whether your business is improving</h2><p class="lead">Compare this month with last, find best sellers and slow movers, and get plain-language explanations. Figures below are illustrative samples.</p>
+<div class="stats"><div class="gl"><small>Revenue</small><b>$<i class="cn" data-v="24180">0</i></b><span class="up">+12.4%</span></div><div class="gl"><small>Orders</small><b><i class="cn" data-v="1284">0</i></b><span class="up">+8.1%</span></div><div class="gl"><small>Products</small><b><i class="cn" data-v="862">0</i></b><span class="up">+24</span></div><div class="gl"><small>Low stock</small><b><i class="cn" data-v="12">0</i></b><span class="dn">+3</span></div></div>
+<div class="gl" style="margin-top:16px;padding:20px"><div class="bars" style="height:150px" data-b="30,42,38,55,50,66,60,72,68,84,80,96"></div></div></div></section>
+
+<section><div class="w sp rev"><div><h2>Ask your business a question</h2><p class="lead">The assistant answers from your real records, shows its calculation, labels estimates and only sees what each person is allowed to see.</p></div>
+<div class="ui"><div class="chat"><div class="q">Which products need restocking?</div><div class="a">3 products are at or below minimum: Olive oil 1L (4), Notebook A5 (7) and Phone charger (0).<div class="note">Sample conversation</div></div></div></div></div></section>
+
+<section class="alt"><div class="w sp"><div class="ui"><b>Team roles (sample)</b><div class="r"><span>Owner</span><span class="tg g1">Full control</span></div><div class="r"><span>Manager</span><span class="tg">Operations</span></div><div class="r"><span>Cashier</span><span class="tg">POS only</span></div><div class="r"><span>Accountant</span><span class="tg">Finance</span></div></div>
+<div><h2>The right access for every person</h2><p class="lead">The first person to register becomes owner. Others join by invitation or by request and approval, with granular permissions and an audit log.</p></div></div></section>
+
+<section><div class="w"><h2>Up and running in five steps</h2>
+<ol class="steps"><li><b>Create an account</b><span>Email or Google.</span></li><li><b>Register your business</b><span>Currency, time zone, tax.</span></li><li><b>Add products</b><span>With prices and minimum levels.</span></li><li><b>Record transactions</b><span>Sell, buy and spend.</span></li><li><b>Monitor performance</b><span>Dashboards and reports.</span></li></ol></div></section>
+
+<section id="solutions" class="alt"><div class="w"><h2>Made for the way you trade</h2>
+<div class="ind" id="ind"></div></div></section>
+
+<section><div class="w"><h2>Your dashboard, at a glance</h2><p class="lead">Revenue, profit, stock alerts and recent activity, filtered by the dates you choose.</p>
+<div class="ui" style="margin-top:32px;padding:22px"><div class="kps" style="grid-template-columns:repeat(4,1fr)"><div class="kp"><small>Revenue</small><b>$24,180</b></div><div class="kp"><small>Gross profit</small><b>$10,760</b></div><div class="kp"><small>Net profit</small><b>$6,450</b></div><div class="kp"><small>Inventory value</small><b>$58,900</b></div></div><div class="bars" style="height:140px" data-b="40,52,45,60,58,70,66,80,76,88"></div><div class="note">Illustrative sample data</div></div></div></section>
+
+<section class="alt"><div class="w"><h2>Customer experiences</h2><p class="lead">Demonstration testimonials. They will be replaced with verified customers.</p>
+<div class="tm" id="tm"></div></div></section>
+
+<section id="pricing"><div class="w"><h2>Simple, transparent pricing</h2><p class="lead">Proposed launch prices. Payments are not connected yet, so nothing is charged.</p>
+<div class="bill" role="group" aria-label="Billing"><button id="bm" aria-pressed="true">Monthly</button><button id="ba" aria-pressed="false">Annual</button></div><div class="pl" id="pl"></div></div></section>
+
+<section id="resources" class="alt"><div class="w" style="max-width:780px"><h2>Frequently asked questions</h2><div style="margin-top:24px" id="fq"></div></div></section>
+
+<section><div class="w"><div class="cta"><h2>Start running your business smarter</h2><p>Manage your stock, track every transaction and understand your finances with SmartStock.</p><a href="/app/?register=1" class="btn p" data-a="Get started free">Get started free</a></div></div></section>
+</main>
+
+<footer><div class="w"><div class="fg">
+<div><a href="#top" class="logo" style="color:var(--ink)"><svg><use href="#lg"/></svg>Smart<span>Stock</span></a><p style="max-width:34ch">Inventory, sales, accounting and analytics for growing businesses.</p>
+<form class="nl" id="nf"><input type="email" required placeholder="Email address" aria-label="Email address"><button class="btn p s">Subscribe</button></form></div>
+<div><h4>Product</h4><a href="#features">Features</a><a href="#features">Inventory</a><a href="#features">POS</a><a href="#features">Accounting</a><a href="#features">Analytics</a></div>
+<div><h4>Resources</h4><a href="#faq-top" onclick="document.getElementById('resources').scrollIntoView()">FAQ</a><span class="so">Help centre (soon)</span><span class="so">Documentation (soon)</span><span class="so">Guides (soon)</span></div>
+<div><h4>Company</h4><span class="so">About (soon)</span><span class="so">Mission (soon)</span><span class="so">Contact (soon)</span><span class="so">Careers (soon)</span></div>
+<div><h4>Legal</h4><span class="so">Privacy policy (soon)</span><span class="so">Terms (soon)</span><span class="so">Cookies (soon)</span></div></div>
+<div class="cp"><span>© 2026 SmartStock. All rights reserved.</span><span>Social links and contact details appear here once configured.</span></div></div></footer>
+
+<dialog id="dg"><h3 id="dt"></h3><p id="dm">Paid plans and billing are not connected yet. No payment was taken.</p><button class="btn p" id="dc">Close</button></dialog>
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))},R=document.documentElement;
+var heroMessages=["Run your business smarter, with clear numbers and the tools you need to make confident decisions.","Every sale recorded. Every item counted, with a reliable history of what happened and when.","Know exactly what is on your shelves, where it is, and when it needs replenishing.","See your real profit, not just your sales, with costs and expenses included.","Low stock? Get an early heads-up from SmartStock, so you can restock before you run out.","No internet? Keep selling. Your sales are saved and sync automatically when you reconnect.","Stock, sales, customers and accounts together in one clear, connected workspace.","Give every team member exactly the access they need, while keeping sensitive actions protected.","Ask your business a question and get a clear answer grounded in your own numbers.","Manage your stock, track every transaction, understand your finances and grow with confidence."];
+var heroLightning='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.2 2.5 4.7 13h5.7l-.8 8.5L19.3 10h-6.1l-.1-7.5Z" fill="currentColor"/></svg>';
+function heroMarqueeCopy(duplicate){return'<div class="hero-marquee-copy"'+(duplicate?' aria-hidden="true"':"")+'>'+heroMessages.map(function(message){return"<span>"+message+"</span>"+heroLightning}).join("")+'</div>'}
+$("#hero-marquee").innerHTML='<span class="hero-marquee-sr">SmartStock: '+heroMessages.join(" ")+'</span><div class="hero-marquee-viewport" aria-hidden="true"><div class="hero-marquee-track">'+heroMarqueeCopy(false)+heroMarqueeCopy(true)+'</div></div>';
+function apply(t){var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);R.setAttribute("data-theme",t);R.setAttribute("data-r",d?"dark":"light");$$(".seg button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===t)})}
+$$(".seg button").forEach(function(b){b.onclick=function(){try{localStorage.setItem("ss-theme",b.dataset.t)}catch(e){}apply(b.dataset.t)}});
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(){if(R.getAttribute("data-theme")==="system")apply("system")});apply(R.getAttribute("data-theme"));
+$("#mb").onclick=function(){this.setAttribute("aria-expanded",$("#ln").classList.toggle("o"))};$$("#ln a").forEach(function(a){a.onclick=function(){$("#ln").classList.remove("o")}});
+function dlg(t,m){$("#dt").textContent=t;if(m)$("#dm").textContent=m;$("#dg").showModal()}
+function auth(){$$("[data-a]").forEach(function(a){a.onclick=function(e){e.preventDefault();var action=a.dataset.a;if(action==="Sign in")location.href="/app/";else if(action==="Get started"||action==="Get started free")location.href="/app/?register=1";else if(action.indexOf("Choose ")===0)location.href="/plans";else dlg(action)}})}auth();$("#dc").onclick=function(){$("#dg").close()};
+$("#nf").onsubmit=function(e){e.preventDefault();dlg("Newsletter","Newsletter sign-up is not connected yet. Nothing was saved.")};
+$$(".bars[data-b]").forEach(function(b){b.innerHTML=b.dataset.b.split(",").map(function(v){return'<i style="height:'+v+'%"></i>'}).join("")});
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function count(el){var v=+el.dataset.v;if(rm){el.textContent=v.toLocaleString();return}var s=null;(function f(t){if(!s)s=t;var p=Math.min((t-s)/1200,1);el.textContent=Math.round(v*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)})(performance.now())}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");$$(".cn").forEach(function(c){if(e.target.contains(c)&&!c.d){c.d=1;count(c)}});io.unobserve(e.target)}})},{threshold:.25});
+$$(".stage,.bars,.stats").forEach(function(x){io.observe(x)});
+var ind=[["Grocery stores",130],["Electronics retailers",220],["Clothing stores",330],["Hardware stores",20],["Wholesalers",160],["Other retail",270]];
+$("#ind").innerHTML=ind.map(function(i){return'<div class="ph" style="--h:'+i[1]+'" role="img" aria-label="Photo slot: '+i[0]+'"><b>'+i[0]+'</b></div>'}).join("");
+var tm=["Placeholder: how a shop owner saw stock levels at a glance.","Placeholder: how clear profit reports guided a decision.","Placeholder: how roles made onboarding staff simple."];
+$("#tm").innerHTML=tm.map(function(t,i){return'<figure><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><div class="av">'+"ABC"[i]+'</div><div><b>Sample name</b><div class="note" style="margin:0">Sample business · Demo</div></div></div><p style="margin:0;color:var(--mut)">'+t+'</p></figure>'}).join("");
+var P=[["Starter",5,["1 branch","500 products","2 team members","Inventory and POS"]],["Business",12,["3 branches","Unlimited products","10 team members","Accounting and exports"],1],["Professional",25,["Unlimited branches","Custom roles, audit log","Advanced analytics","AI assistant"]]],an=false;
+function pr(){$("#pl").innerHTML=P.map(function(p){var v=an?+(p[1]*10/12).toFixed(2):p[1];return'<div class="pc'+(p[3]?' h':'')+'"><h3>'+p[0]+'</h3><div class="pr">$'+v+'<small>/month</small></div><small style="color:var(--mut)">'+(an?"Billed $"+p[1]*10+" yearly (2 months free)":"Billed monthly")+'</small><ul class="ck">'+p[2].map(function(f){return"<li>"+f+"</li>"}).join("")+'</ul><a href="/plans" class="btn '+(p[3]?'p':'')+'" data-a="Choose '+p[0]+'">Choose '+p[0]+'</a></div>'}).join("");$("#bm").setAttribute("aria-pressed",!an);$("#ba").setAttribute("aria-pressed",an);auth()}
+$("#bm").onclick=function(){an=false;pr()};$("#ba").onclick=function(){an=true;pr()};pr();
+var F=[["What is SmartStock?","A platform that joins inventory, sales, transactions, accounting and analytics."],["Can I manage multiple shops?","Yes. Each branch has its own stock, sales and staff, with combined reporting for owners."],["Does SmartStock calculate profit?","Yes, from accounting records, including cost of goods sold at weighted average cost."],["Can employees have different permissions?","Yes. Roles and granular permissions are enforced on the server."],["Can I use it without internet?","The point of sale is designed to queue sales offline and sync later. Reports include only synced data."],["Can I manage customer debts?","Yes. Track credit sales, balances and payments."],["Is my information secure?","Each organisation's data is isolated and permissions are checked on the backend."],["Can I export reports?","Yes, as PDF or CSV."],["Can I cancel?","Yes, at any time. Billing terms will be confirmed when payments launch."]];
+$("#fq").innerHTML=F.map(function(q){return"<details><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>"}).join("");
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+name: Deploy sandbox
+
+on:
+  push:
+    branches: [develop]
+
+concurrency: deploy-sandbox
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/_deploy.yml
+    with:
+      environment: sandbox
+    secrets: inherit

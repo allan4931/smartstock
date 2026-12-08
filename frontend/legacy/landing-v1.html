@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartStock – Run your business smarter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--or:#F97316;--or2:#EA580C;--ink:#172033;--bg:#F8FAFC;--surf:#fff;--mut:#475569;--line:#E2E8F0;--ok:#16A34A;--warn:#D97706;--err:#DC2626;--soft:#FFF1E6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#F1F5F9;--bg:#0F1724;--surf:#172033;--mut:#A8B3C5;--line:#2A3650;--soft:#2A1D14}}
+:root[data-theme="dark"]{--ink:#F1F5F9;--bg:#0F1724;--surf:#172033;--mut:#A8B3C5;--line:#2A3650;--soft:#2A1D14}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surf);z-index:30}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--surf);border-bottom:1px solid var(--line);z-index:20}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.logo b{color:var(--or2);font-weight:800}.logo span{font-weight:500}
+nav.links{display:flex;gap:20px;margin-left:auto;font-size:15px;font-weight:500;color:var(--mut)}
+nav.links a:hover{color:var(--or2)}
+.btn{display:inline-block;border:1.5px solid var(--or2);border-radius:10px;padding:11px 20px;font-weight:600;background:transparent;color:var(--ink);cursor:pointer;font-size:15px;font-family:inherit}
+.btn.p{background:var(--or2);color:#fff}.btn.p:hover{background:#C2410C}
+.btn.s{padding:8px 14px}
+.tools{display:flex;gap:10px;align-items:center}
+.ic{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;font-size:18px}
+#menu{display:none}
+@media(max-width:860px){nav.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--surf);padding:16px 20px;border-bottom:1px solid var(--line);margin:0}
+nav.links.open{display:flex}#menu{display:inline-block}.tools{margin-left:auto}.hide-s{display:none}}
+section{padding:72px 0}
+h2{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.02em;margin-bottom:14px}
+.lead{color:var(--mut);max-width:60ch;font-size:18px}
+.hero{padding:56px 0 40px}
+.hero h1{font-size:clamp(38px,7vw,68px);font-weight:800;letter-spacing:-.035em;max-width:14em}
+.hero p{font-size:19px;color:var(--mut);max-width:56ch;margin:20px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.dash{margin-top:48px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 24px 60px -24px rgba(234,88,12,.35)}
+.dh{display:flex;gap:6px;margin-bottom:14px}.dh i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--bg);border-radius:10px;padding:12px}.kpi small{color:var(--mut);display:block;font-size:12px}.kpi strong{font-family:"Bricolage Grotesque",sans-serif;font-size:20px}
+.dg{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:10px}
+.panel{background:var(--bg);border-radius:10px;padding:12px;font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px}.bars i{flex:1;background:var(--or);border-radius:4px 4px 0 0;opacity:.9}.bars i:nth-child(odd){background:var(--or2)}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;color:#fff}.low{background:var(--warn)}.out{background:var(--err)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}.dg{grid-template-columns:1fr}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:32px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:20px;margin-bottom:8px}.card p{margin:0;color:var(--mut);font-size:15px}
+.alt{background:var(--soft)}
+.steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:32px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--surf);border-radius:14px;padding:22px;border-top:4px solid var(--or)}
+.steps li::before{content:counter(s);font:800 28px "Bricolage Grotesque",sans-serif;color:var(--or2);display:block}
+.steps b{display:block;margin:4px 0}.steps span{color:var(--mut);font-size:15px}
+.bill{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--surf);margin-top:20px}
+.bill button{border:0;background:transparent;color:var(--ink);padding:8px 18px;border-radius:9px;font-weight:600;cursor:pointer;font-family:inherit}
+.bill button[aria-pressed=true]{background:var(--or2);color:#fff}
+.price{font:800 40px "Bricolage Grotesque",sans-serif}.price small{font:500 15px Inter;color:var(--mut)}
+.card.hot{border:2px solid var(--or2)}
+ul.ft{list-style:none;padding:0;margin:16px 0 20px;font-size:15px}ul.ft li{padding:5px 0 5px 24px;position:relative}ul.ft li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+.sample{display:inline-block;font-size:12px;font-weight:600;background:var(--soft);color:var(--or2);border-radius:6px;padding:2px 8px;margin-bottom:10px}
+details{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}details p{color:var(--mut);margin:10px 0 0}
+.cta{background:var(--or2);color:#fff;border-radius:22px;padding:56px 28px;text-align:center}
+.cta p{color:#FFE9D6;max-width:52ch;margin:14px auto 24px;font-size:18px}.cta .btn{background:#fff;color:#9A3412;border-color:#fff}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:14px}
+.fg{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}.fg div a{display:block;padding:3px 0}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surf);color:var(--ink);max-width:420px;padding:24px}
+dialog::backdrop{background:rgba(15,23,36,.6)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#home" class="logo" aria-label="SmartStock home"><b>Smart</b><span>Stock</span></a>
+<nav class="links" id="links" aria-label="Main">
+<a href="#home">Home</a><a href="#features">Features</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<div class="tools">
+<button class="ic" id="theme" aria-label="Switch theme">◐</button>
+<a href="#" class="btn s hide-s" data-auth="Sign in">Sign in</a>
+<a href="#" class="btn p s" data-auth="Get started">Get started</a>
+<button class="ic" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+</div></div></header>
+
+<main id="home">
+<section class="hero"><div class="wrap">
+<h1>Take control of your business. Grow with confidence.</h1>
+<p>SmartStock brings inventory, sales, transactions, accounting and business intelligence together in one powerful platform.</p>
+<div class="ctas"><a href="#pricing" class="btn p">Get started free</a><a href="#features" class="btn">Explore features</a></div>
+<div class="dash" role="img" aria-label="Illustration of the SmartStock dashboard with sample figures">
+<div class="dh"><i></i><i></i><i></i></div>
+<div class="kpis">
+<div class="kpi"><small>Revenue</small><strong>$24,180</strong></div>
+<div class="kpi"><small>Orders</small><strong>1,284</strong></div>
+<div class="kpi"><small>Gross profit</small><strong>$9,402</strong></div>
+<div class="kpi"><small>Low stock</small><strong>12</strong></div></div>
+<div class="dg"><div class="panel"><b>Revenue, last 30 days</b>
+<div class="bars" style="margin-top:12px"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:64%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:92%"></i></div></div>
+<div class="panel"><b>Low-stock alerts</b>
+<div class="row"><span>Olive oil 1L</span><span class="tag low">4 left</span></div>
+<div class="row"><span>Notebook A5</span><span class="tag low">7 left</span></div>
+<div class="row"><span>Phone charger</span><span class="tag out">Out</span></div></div></div>
+<p class="note">Illustration with sample figures. Your dashboard shows your own data.</p></div>
+</div></section>
+
+<section id="problems"><div class="wrap">
+<h2>Stop guessing what is on your shelves or in your bank account</h2>
+<p class="lead">Notebooks, spreadsheets and memory break down as a business grows. SmartStock replaces them with one record you can trust.</p>
+<div class="grid">
+<div class="card"><h3>Stock you cannot see</h3><p>Know what you have, what is running low and what is gone, in every location.</p></div>
+<div class="card"><h3>Profit you cannot explain</h3><p>Sales minus purchases is not profit. SmartStock accounts for cost of goods sold.</p></div>
+<div class="card"><h3>Debts that slip away</h3><p>See who owes you and who you owe, with a clear payment history.</p></div>
+</div></div></section>
+
+<section id="features" class="alt"><div class="wrap">
+<h2>Everything you need to run the shop</h2>
+<p class="lead">Each module shares the same data, so a sale updates stock, accounts and reports at once.</p>
+<div class="grid">
+<div class="card"><h3>Inventory management</h3><p>Products, categories, suppliers, stock in and out, adjustments and a full movement history.</p></div>
+<div class="card"><h3>Point of sale</h3><p>Barcode search, split payments, receipts, invoices, refunds and offline sales that sync later.</p></div>
+<div class="card"><h3>Transactions</h3><p>Every sale, purchase, expense and payment in one searchable list. Corrections are reversals, never silent edits.</p></div>
+<div class="card"><h3>Accounting</h3><p>Double-entry bookkeeping with a ledger, trial balance, profit and loss, balance sheet and cash flow.</p></div>
+<div class="card"><h3>Growth analytics</h3><p>Compare periods, find best sellers and slow movers, and see plain-language explanations.</p></div>
+<div class="card"><h3>AI business assistant</h3><p>Ask about profit, restocking or debts. Answers use your real figures and respect each person's permissions.</p></div>
+<div class="card"><h3>Teams and roles</h3><p>Invite staff, approve join requests and set permissions for owners, admins, managers, cashiers and more.</p></div>
+<div class="card"><h3>Multiple branches</h3><p>Track stock and sales per location, transfer stock between branches and view combined results.</p></div>
+</div></div></section>
+
+<section id="solutions"><div class="wrap">
+<h2>Built for the way you trade</h2>
+<div class="grid">
+<div class="card"><h3>Retail shops</h3><p>Fast checkout, barcode scanning and reorder alerts.</p></div>
+<div class="card"><h3>Wholesalers and warehouses</h3><p>Bulk receiving, supplier balances and stock transfers.</p></div>
+<div class="card"><h3>Restaurants and cafés</h3><p>Track ingredients, wastage and daily takings.</p></div>
+<div class="card"><h3>Pharmacies and specialist stores</h3><p>Minimum levels, expiry write-offs and traceable movements.</p></div>
+</div></div></section>
+
+<section id="how" class="alt"><div class="wrap">
+<h2>How SmartStock works</h2>
+<ol class="steps">
+<li><b>Create your organisation</b><span>Sign up and you become its owner automatically.</span></li>
+<li><b>Set up your business</b><span>Add currency, tax rules, branches and products.</span></li>
+<li><b>Invite your team</b><span>Give each person only the access they need.</span></li>
+<li><b>Sell and track</b><span>Every sale and stock movement updates your books.</span></li>
+<li><b>Understand your numbers</b><span>Reports and the assistant show how you are doing.</span></li>
+</ol></div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Simple pricing</h2>
+<p class="lead">Proposed launch prices. Payments are not yet connected, so nothing is charged.</p>
+<div class="bill" role="group" aria-label="Billing period"><button id="bm" aria-pressed="true">Monthly</button><button id="ba" aria-pressed="false">Annual (2 months free)</button></div>
+<div class="grid" id="plans"></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>What owners will say</h2>
+<p class="lead">These are placeholders. They will be replaced with verified customer testimonials.</p>
+<div class="grid">
+<div class="card"><span class="sample">Sample testimonial</span><p>“Placeholder text about how SmartStock helped a shop owner see stock levels at a glance.”</p></div>
+<div class="card"><span class="sample">Sample testimonial</span><p>“Placeholder text about how clear profit reports helped a business make better decisions.”</p></div>
+<div class="card"><span class="sample">Sample testimonial</span><p>“Placeholder text about how roles and permissions made it easy to onboard staff.”</p></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap" style="max-width:760px">
+<h2>Frequently asked questions</h2><div style="margin-top:24px" id="faqs"></div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+<h2>Run your business smarter.</h2>
+<p>Manage your stock, track every transaction, understand your finances and grow your business with SmartStock.</p>
+<a href="#" class="btn" data-auth="Get started">Get started free</a></div></div></section>
+</main>
+
+<footer><div class="wrap fg">
+<div><div class="logo"><b>Smart</b><span>Stock</span></div><p>Run your business smarter.</p></div>
+<div><a href="#features">Features</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a></div>
+<div><a href="#how">How it works</a><a href="#faq">FAQ</a></div>
+<div>© 2026 SmartStock</div></div></footer>
+
+<dialog id="dlg"><h3 id="dt">Account</h3>
+<p>Sign-up and sign-in need the SmartStock backend (Django, PostgreSQL and Google OAuth credentials), which is not connected to this page yet. No account has been created.</p>
+<button class="btn p" id="close">Close</button></dialog>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var root=document.documentElement;
+try{var t=localStorage.getItem("ss-theme");if(t)root.setAttribute("data-theme",t)}catch(e){}
+$("#theme").onclick=function(){
+ var dark=root.getAttribute("data-theme")?root.getAttribute("data-theme")==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+ var n=dark?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("ss-theme",n)}catch(e){}};
+$("#menu").onclick=function(){var o=$("#links").classList.toggle("open");this.setAttribute("aria-expanded",o)};
+document.querySelectorAll("#links a").forEach(function(a){a.onclick=function(){$("#links").classList.remove("open")}});
+document.querySelectorAll("[data-auth]").forEach(function(a){a.onclick=function(e){e.preventDefault();$("#dt").textContent=a.dataset.auth;$("#dlg").showModal()}});
+$("#close").onclick=function(){$("#dlg").close()};
+var plans=[
+{n:"Starter",m:5,f:["1 branch","Up to 500 products","2 team members","Inventory and POS","Basic reports"]},
+{n:"Business",m:12,hot:1,f:["Up to 3 branches","Unlimited products","10 team members","Customers, suppliers and debts","Accounting and exports"]},
+{n:"Professional",m:25,f:["Unlimited branches","Unlimited team members","Custom roles and audit log","Advanced analytics","AI business assistant"]}];
+var annual=false;
+function draw(){
+ $("#plans").innerHTML=plans.map(function(p){
+  var v=annual?Math.round(p.m*10/12*100)/100:p.m;
+  return '<div class="card'+(p.hot?' hot':'')+'"><h3>'+p.n+'</h3><div class="price">$'+v+'<small>/month</small></div>'+
+  '<small style="color:var(--mut)">'+(annual?"Billed $"+p.m*10+" per year":"Billed monthly")+'</small>'+
+  '<ul class="ft">'+p.f.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul>'+
+  '<a href="#" class="btn '+(p.hot?'p':'')+'" data-auth="Choose '+p.n+'">Choose '+p.n+'</a></div>'}).join("");
+ document.querySelectorAll("#plans [data-auth]").forEach(function(a){a.onclick=function(e){e.preventDefault();$("#dt").textContent=a.dataset.auth;$("#dlg").showModal()}});
+ $("#bm").setAttribute("aria-pressed",!annual);$("#ba").setAttribute("aria-pressed",annual)}
+$("#bm").onclick=function(){annual=false;draw()};$("#ba").onclick=function(){annual=true;draw()};draw();
+var faq=[
+["What is SmartStock?","A platform that combines inventory, point of sale, transactions, accounting and analytics for small and growing businesses."],
+["Who can use SmartStock?","Shops, wholesalers, restaurants, pharmacies and other businesses that sell or hold stock."],
+["Can I manage multiple shops?","Yes. Each branch has its own stock, sales and staff, and owners can see combined results."],
+["Can I track every business transaction?","Yes. Sales, purchases, expenses and payments are recorded with a reference, user, date and status. Completed entries are corrected by reversal, not edited."],
+["Does SmartStock calculate profit?","Yes. Profit comes from accounting records and includes cost of goods sold using weighted average cost, not just sales minus purchases."],
+["Can I manage employees and permissions?","Yes. Invite staff or approve join requests, then assign roles and fine-grained permissions such as view, create, edit, delete, approve and export."],
+["Can I use SmartStock without internet?","The point of sale is designed to record sales offline and sync them when you reconnect. Reports and accounting reflect only data that has synced."],
+["Can I manage customer debts?","Yes. Track credit sales, balances and payments per customer, and supplier balances you owe."],
+["Does SmartStock support multiple currencies?","Each organisation sets its own currency, and tax rules are configurable by country."],
+["Can I access SmartStock from my phone?","Yes. The web app is responsive and works in a mobile browser."],
+["Is my business information secure?","Each organisation's data is isolated, and permissions are enforced on the server, not just in the interface."],
+["Can I export my reports?","Yes. Authorised users can export reports as PDF or CSV."],
+["Can I cancel my subscription?","Yes, at any time. Billing details will be confirmed when payments launch."]];
+$("#faqs").innerHTML=faq.map(function(q){return"<details><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>"}).join("");
+</script>
+</body>
+</html>
