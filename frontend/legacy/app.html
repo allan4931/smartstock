@@ -240,15 +240,28 @@ dialog.settings-window{width:min(980px,calc(100vw - 24px));height:min(760px,calc
 <script>
 var $=function(s){return document.querySelector(s)},S={tab:"sales",range:"30",cart:{},me:null,org:null,products:[],view:"dash",q:"",login:true,overlay:null,settingsTab:"profile",helpMessages:[],planBilling:"monthly"};
 var API_BASE_URL=($("#smartstock-api-url")&&$("#smartstock-api-url").content||"").trim();
-if(API_BASE_URL.indexOf("%VITE_API_URL%")!==-1)API_BASE_URL="";
+if(API_BASE_URL==="%VITE_API_URL%")API_BASE_URL="";
 API_BASE_URL=API_BASE_URL.replace(/\/+$/,"");
-function apiUrl(path){return API_BASE_URL&&path.indexOf("/api/")===0?API_BASE_URL+path:path}
+function apiUrl(path){
+ var value=String(path||"");
+ if(/^[a-z][a-z0-9+.-]*:/i.test(value))return value;
+ var relative=value.replace(/^\/+/,"");
+ if(relative!=="api"&&relative.indexOf("api/")!==0)relative="api/"+relative;
+ return API_BASE_URL?new URL(relative,API_BASE_URL+"/").toString():"/"+relative
+}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function ck(n){var m=document.cookie.match("(?:^|; )"+n+"=([^;]*)");return m?decodeURIComponent(m[1]):""}
 async function api(path,o){o=o||{};var h={"Content-Type":"application/json","X-CSRFToken":ck((S.cfg&&S.cfg.csrf_cookie_name)||"csrftoken")};
  var r;try{r=await fetch(apiUrl(path),{method:o.method||"GET",headers:h,credentials:"include",body:o.body?JSON.stringify(o.body):undefined})}catch(x){var ne=new Error("You are offline or SmartStock cannot be reached.");ne.network=true;throw ne}
  var d=null;try{d=await r.json()}catch(e){}
- if(!r.ok){var m=d&&(d.detail||Object.values(d).flat().join(" "));var e=new Error(m||"Request failed ("+r.status+").");e.status=r.status;throw e}return d}
+ if(!r.ok){var m=d&&typeof d==="object"&&(d.detail||Object.values(d).flat().join(" "));var e=new Error(m||"Request failed ("+r.status+").");e.status=r.status;throw e}
+ if(!d||typeof d!=="object"){var e=new Error("The API returned an invalid response. Check the API URL and server configuration.");e.status=r.status;throw e}
+ return d}
+function validMe(value){return!!value&&typeof value==="object"&&Array.isArray(value.organisations)}
+function startupError(message){
+ $("#app").innerHTML='<div class="auth"><div class="card"><h1>Cannot reach SmartStock</h1><p class="err">'+esc(message||"SmartStock could not finish loading. Please try again.")+'</p><button class="btn p" onclick="boot()">Try again</button></div></div>'}
+function clearStuckLoading(message){
+ var app=$("#app");if(app&&app.querySelector(".boot-skeleton"))startupError(message)}
 /* ---- offline support: data cached in IndexedDB, sales queued and uploaded later (the server ignores repeats of the same client_id) ---- */
 var DB=null;
 function idb(){return DB||(DB=new Promise(function(res,rej){var r=indexedDB.open("smartstock",1);r.onupgradeneeded=function(){r.result.createObjectStore("kv")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}))}
@@ -336,23 +349,35 @@ function recoverView(mode,msg){var R=mode==="reset";
    else{var r=await api("/api/password-reset/",{method:"POST",body:{email:$("#rem").value.trim()}});$("#rk").textContent=r.detail;$("#rf").removeAttribute("aria-busy");restoreButton(b,label)}}
   catch(x){$("#re").textContent=x.message;$("#rf").removeAttribute("aria-busy");restoreButton(b,label)}}}
 async function takeInvite(){var t=null;try{t=sessionStorage.getItem("ss-invite")}catch(e){}if(!t)return;try{sessionStorage.removeItem("ss-invite")}catch(e){}
- try{var r=await api("/api/invitations/accept/",{method:"POST",body:{token:t}});S.me=await api("/api/me/");S.org=r.organisation_id;S.notice="You joined "+r.organisation+"."}catch(x){S.notice=x.message}}
+ try{var r=await api("/api/invitations/accept/",{method:"POST",body:{token:t}}),me=await api("/api/me/");if(!validMe(me))throw new Error("The API returned an invalid account response.");S.me=me;S.org=r.organisation_id;S.notice="You joined "+r.organisation+"."}catch(x){S.notice=x.message}}
 function renderVb(){var v=$("#vb");if(!v)return;var n=S.notice;S.notice="";
  if(n){v.className="ob";v.innerHTML="<span></span>";v.firstChild.textContent=n;return}
  if(S.me&&S.me.email_verified===false&&!S.offline){v.className="ob";v.innerHTML='<span>Please verify your email address. We sent you a link.</span><button class="btn sm" id="vr">Resend email</button>';
   $("#vr").onclick=async function(){this.disabled=true;try{var r=await api("/api/verify-email/resend/",{method:"POST"});S.notice=r.detail}catch(x){S.notice=x.message}renderVb()}}else{v.className="";v.innerHTML=""}}
 async function boot(){
  loadingScreen("Loading your workspace");
- try{S.me=await api("/api/me/");kvSet("me",S.me);S.offline=false}
- catch(x){if(x.status===401||x.status===403){S.me=null;return authView()}
-  var c=x.network?await kvGet("me"):null;
-  if(!c){$("#app").innerHTML='<div class="auth"><div class="card"><h1>Cannot reach SmartStock</h1><p class="err">'+esc(x.message)+'</p><button class="btn p" onclick="boot()">Try again</button></div></div>';return}
-  S.me=c;S.offline=true}
- if(!S.offline)await takeInvite();
- S.org=S.org||(S.me.organisations[0]||{}).id;if(!S.org){$("#app").innerHTML='<div class="auth"><div class="card"><h1>No organisation yet</h1><p>Ask an administrator to approve your join request.</p></div></div>';return}
- try{await load()}catch(x){if(!x.network){$("#app").innerHTML='<div class="auth"><div class="card"><h1>Something went wrong</h1><p class="err">'+esc(x.message)+'</p><button class="btn p" onclick="boot()">Try again</button></div></div>';return}
-  S.offline=true;S.products=arr(await kvGet("products:"+S.org));S.customers=[];S.suppliers=[];S.categories=[]}
- shell();openRoutedOverlay();syncQueue()}
+ try{
+  try{
+   var me=await api("/api/me/");
+   if(!validMe(me))throw new Error("The API returned an invalid account response.");
+   S.me=me;kvSet("me",S.me);S.offline=false
+  }catch(x){
+   if(x.status===401||x.status===403){S.me=null;authView();return}
+   var c=x.network?await kvGet("me"):null;
+   if(!validMe(c)){startupError(x.message);return}
+   S.me=c;S.offline=true
+  }
+  if(!S.offline)await takeInvite();
+  if(!validMe(S.me))throw new Error("The API returned an invalid account response.");
+  S.org=S.org||(S.me.organisations[0]||{}).id;
+  if(!S.org){$("#app").innerHTML='<div class="auth"><div class="card"><h1>No organisation yet</h1><p>Ask an administrator to approve your join request.</p></div></div>';return}
+  try{await load()}catch(x){
+   if(!x.network)throw x;
+   S.offline=true;S.products=arr(await kvGet("products:"+S.org));S.customers=[];S.suppliers=[];S.categories=[]
+  }
+  shell();openRoutedOverlay();syncQueue()
+ }catch(x){startupError(x&&x.message||"SmartStock could not finish loading. Please try again.")}
+ finally{clearStuckLoading("SmartStock could not finish loading. Please try again.")}}
 function arr(x){return Array.isArray(x)?x:[]}
 async function load(){S.products=arr(await api("/api/orgs/"+S.org+"/products/"));kvSet("products:"+S.org,S.products);S.customers=arr(await api("/api/orgs/"+S.org+"/customers/").catch(function(){return[]}));S.suppliers=arr(await api("/api/orgs/"+S.org+"/suppliers/").catch(function(){return[]}));S.categories=arr(await api("/api/orgs/"+S.org+"/categories/").catch(function(){return[]}))}
 function orgMe(){return(S.me.organisations.filter(function(o){return o.id===S.org})[0])||{}}
@@ -739,12 +764,18 @@ function move(id,kind){var r=kind==="receipt";form(r?"Receive stock":"Remove sto
  function(v){return api("/api/orgs/"+S.org+"/products/"+id+"/movements/",{method:"POST",body:r?{kind:"receipt",quantity:v("m1"),unit_cost:v("m2"),reference:v("m3"),payment:v("m4"),supplier:v("m4")==="credit"?+v("m5"):undefined}:{kind:v("m2"),quantity:v("m1"),reason:v("m2")}})});if(r)$("#m4").onchange=function(){$("#m5w").style.display=this.value==="credit"?"block":"none"}}
 window.addEventListener("online",function(){S.offline=false;syncQueue()});window.addEventListener("offline",function(){S.offline=true;renderBar()});
 setInterval(function(){if(S.org&&!S.syncing)kvGet(qk()).then(function(q){if(q&&q.some(function(x){return!x.error}))syncQueue()})},30000);
-async function start(){loadingScreen("Starting SmartStock");applyAppRoute();var q=new URLSearchParams(location.search),clean=false;S.login=q.get("register")!=="1";try{S.cfg=await api("/api/config/")}catch(e){S.cfg={}}
- if(q.get("reset")){S.reset=q.get("reset");recoverView("reset");return}
- if(q.get("verify")){clean=true;try{await api("/api/verify-email/",{method:"POST",body:{token:q.get("verify")}});S.notice="Email verified. Thank you."}catch(x){S.notice=x.message}}
- if(q.get("invite")){clean=true;try{sessionStorage.setItem("ss-invite",q.get("invite"))}catch(e){}if(!S.notice)S.notice="You have been invited. Sign in, or create an account with the invited email address, to join."}
- if(clean){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
- boot()}
+async function start(){
+ loadingScreen("Starting SmartStock");
+ try{
+  applyAppRoute();var q=new URLSearchParams(location.search),clean=false;S.login=q.get("register")!=="1";
+  try{var cfg=await api("/api/config/");S.cfg=cfg&&typeof cfg==="object"?cfg:{}}catch(e){S.cfg={}}
+  if(q.get("reset")){S.reset=q.get("reset");recoverView("reset");return}
+  if(q.get("verify")){clean=true;try{await api("/api/verify-email/",{method:"POST",body:{token:q.get("verify")}});S.notice="Email verified. Thank you."}catch(x){S.notice=x.message}}
+  if(q.get("invite")){clean=true;try{sessionStorage.setItem("ss-invite",q.get("invite"))}catch(e){}if(!S.notice)S.notice="You have been invited. Sign in, or create an account with the invited email address, to join."}
+  if(clean){try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
+  await boot()
+ }catch(x){startupError(x&&x.message||"SmartStock could not finish loading. Please try again.")}
+ finally{clearStuckLoading("SmartStock could not finish loading. Please try again.")}}
 start();
 </script>
 </body></html>

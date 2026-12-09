@@ -3,7 +3,7 @@
 Create two projects (production, sandbox). Copy each project's **Session pooler** connection string into that environment's `DATABASE_URL`. Disable the Data API (see architecture.md).
 
 ## 2. DNS
-`api.mysmartstock.online` and `sandbox-api.mysmartstock.online` as A/AAAA records to the VPS. Point the web app domain (for example `app.mysmartstock.online`) at Vercel.
+`api.mysmartstock.online` and `sandbox-api.mysmartstock.online` as A/AAAA records to the VPS. Point both `mysmartstock.online` and `www.mysmartstock.online` at Vercel.
 
 ## 3. VPS (once)
 1. As root: `REPO_URL=<clone url> bash infrastructure/scripts/bootstrap-server.sh` (for a private repo, first add a read-only deploy key for the `smartstock` user).
@@ -25,4 +25,4 @@ Import the repo, root directory `frontend`, production branch `main`. The build 
 
 Set these as Vercel environment variables for the matching environments. Do not rely on a local `.env` file being present in Vercel. The sandbox backend must set `CSRF_COOKIE_NAME=sandbox_csrftoken`. Use a stable custom sandbox frontend hostname under the same parent domain as its API; Vercel's default `vercel.app` preview host cannot use the shared-domain session and CSRF cookies.
 
-Production backend settings require `FRONTEND_URL=https://app.mysmartstock.online`, matching entries in `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS`, and `COOKIE_DOMAIN=.mysmartstock.online`; configure equivalent values for sandbox. These are validated when production settings load. See `backend/.env.example`.
+Production backend settings use `FRONTEND_URL=https://www.mysmartstock.online`; add both `https://www.mysmartstock.online` and `https://mysmartstock.online` to `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS`, and keep `COOKIE_DOMAIN=.mysmartstock.online`. The example also retains the old `app` subdomain for compatibility. Configure equivalent sandbox values. These settings are validated when production settings load. See `backend/.env.example`.

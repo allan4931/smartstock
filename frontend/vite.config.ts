@@ -37,9 +37,8 @@ export default defineConfig(({ mode }) => {
     build: {
       rollupOptions: {
         input: {
-          index: "index.html",
+          index: "legacy/landing-v2.html",
           "legacy/app": "legacy/app.html",
-          "legacy/landing-v2": "legacy/landing-v2.html",
         },
       },
     },

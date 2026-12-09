@@ -1,5 +1,5 @@
 # Architecture
-- **Frontend:** Vite builds the existing landing and single-file app pages for Vercel. The app talks to the API using the build-time `VITE_API_URL` HTTPS origin and session cookies (`credentials: "include"`), so the web app and API domains must share a parent domain (for example `app.mysmartstock.online` and `api.mysmartstock.online`). The React starter is not yet the application UI.
+- **Frontend:** Vite builds the existing landing and single-file app pages for Vercel. The app talks to the API using the build-time `VITE_API_URL` HTTPS origin and session cookies (`credentials: "include"`), so the web app and API domains must share a parent domain (for example `www.mysmartstock.online` and `api.mysmartstock.online`). The React starter is not yet the application UI.
 - **Backend:** Django + DRF behind nginx and gunicorn (unix socket). Apps in `backend/apps/`, settings in `backend/config/settings/`.
 - **Database:** Supabase PostgreSQL is the only datastore. Django owns the schema and migrations. Use the **Session pooler** connection string (IPv4 friendly, port 5432). Set `DB_POOLED=1` only if you use the transaction pooler on port 6543.
 - **Multi-tenancy:** every record has an organisation; access is checked on the server from the user's membership (`apps/common/tenancy.py`).
