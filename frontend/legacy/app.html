@@ -19,9 +19,21 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .err{color:var(--err);font-size:14px;margin-top:10px;min-height:1.2em}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}.logo i{width:26px;height:26px;border-radius:7px;background:#0A0A0A;display:grid;place-items:center}.logo i::after{content:"";width:12px;height:12px;background:var(--or);transform:rotate(45deg) scale(.8)}
 .auth{min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 50% at 85% 10%,rgba(249,115,22,.22),transparent),radial-gradient(50% 50% at 0 100%,rgba(251,191,36,.14),transparent),var(--bg)}.auth .card{width:100%;max-width:420px}
-.ac{display:grid;grid-template-columns:1.05fr 1fr;width:min(940px,100%);background:var(--s1);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.45)}
-.aw{padding:40px 40px 32px}.aw h1{text-align:center;font-size:clamp(26px,4vw,34px);margin:18px 0 18px}
+.auth-back{position:fixed;z-index:10;top:calc(12px + env(safe-area-inset-top,0px));left:20px;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--s1) 78%,transparent);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.12);transition:transform .2s ease,background .2s ease}
+.auth-back:hover{transform:translateX(-2px);background:var(--s1)}
+.auth-back svg{width:20px;height:20px}
+.ac{display:grid;grid-template-columns:1fr 1fr;width:min(940px,100%);background:var(--s1);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.45)}
+.ac.auth-entry{grid-template-columns:1fr;width:min(500px,100%)}
+.aw{grid-column:1;padding:40px}
+.auth-entry .aw{grid-column:1}
+.aw h1{text-align:center;font-size:clamp(26px,4vw,34px);margin:18px 0 18px}
+.auth-switch{display:flex;justify-content:center;align-items:center;gap:6px;margin:18px 0 0;color:var(--mut);font-size:14px}
+.auth-switch button{padding:4px;border:0;background:none;color:var(--btn);font:inherit;font-weight:700;cursor:pointer}
 .fi{position:relative}.fi input{padding-right:46px}.fi svg{position:absolute;right:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.fi input.password-input{padding-right:54px}
+.fi .password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--mut);cursor:pointer}
+.fi .password-toggle:hover{background:var(--s2);color:var(--ink)}
+.fi .password-toggle svg{position:static;width:18px;height:18px;transform:none;color:inherit;pointer-events:none}
 .go{width:100%;min-height:50px;border-radius:99px;border:0;color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin-top:12px;background:linear-gradient(90deg,#9A3412,#EA580C 55%,#FB923C)}.go:disabled{opacity:.6}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .dots{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:18px}
@@ -41,10 +53,11 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 @keyframes skeleton-shimmer{to{background-position:-200% 0}}
 .boot-skeleton[aria-busy=true]{cursor:progress}
 .or{text-align:center;color:var(--mut);font-size:13px;margin:18px 0 10px}
-.soc{display:flex;justify-content:center}.soc button{min-height:46px;min-width:120px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--mut);font-weight:700;cursor:not-allowed}
-.ap{background:radial-gradient(80% 60% at 20% 0,rgba(251,146,60,.5),transparent),linear-gradient(160deg,#7C2D12,#C2410C 70%,#EA580C);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 32px;border-radius:150px 0 0 150px}
-.ap h2{font-size:clamp(26px,3.4vw,34px)}.ap p{margin:10px 0 20px;color:#FFEDD5}.ap button{min-height:46px;padding:0 34px;border-radius:99px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
-@media(max-width:760px){.ac{grid-template-columns:1fr}.aw{padding:28px 20px 24px}.ap{border-radius:0;padding:28px 20px}}
+.soc{display:flex;width:100%;justify-content:center}.soc>div,.soc iframe{max-width:100%}.soc button{width:100%;min-height:50px;padding:0 18px;border-radius:99px;border:1px solid #DADCE0;background:#fff;color:#1F1F1F;font-weight:600;cursor:not-allowed}
+.ap{grid-column:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px;box-shadow:inset 1px 0 var(--line);background:var(--s1);color:var(--ink)}
+.ap h2{font-size:clamp(26px,3.4vw,34px)}.ap p{margin:10px 0 20px;color:var(--mut)}.ap>button{min-height:46px;padding:0 34px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+@media(max-width:760px){.ac{grid-template-columns:1fr}.aw{grid-column:1;padding:28px 20px 24px}.ap{grid-column:1;box-shadow:none;border-top:1px solid var(--line);padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){.auth-back{transition:none!important}.auth-back:hover{transform:none}}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px}
 /* shell: fixed dark sidebar on desktop, top bar + bottom tabs on small screens */
 .shell{display:grid;grid-template-columns:280px 1fr;min-height:100dvh}
@@ -112,7 +125,13 @@ select.org-switch{color-scheme:light}
 .help-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .help-form input{min-width:0;flex:1}.help-form .btn{flex:none}
 .help-no-access{margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--mut);font-size:13px}
-.plan-intro{max-width:720px;margin:0 auto 24px;text-align:center}.plan-intro p{color:var(--mut)}
+.plans-page{position:relative;min-height:100dvh;padding:72px 24px 36px;background:var(--bg);color:var(--ink)}
+.plans-header{position:absolute;inset:0 0 auto;height:48px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.plans-back{display:grid;place-items:center;width:42px;height:42px;margin-left:4px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}
+.plans-back:hover{background:var(--s2)}
+.plans-back svg{width:20px;height:20px}
+.plans-main{width:min(920px,100%);margin:0 auto}
+.plans-main>h1{text-align:center;font-size:clamp(26px,4vw,36px);margin:10px 0 20px}
 .plan-billing{display:flex;justify-content:center;gap:6px;margin:18px 0 22px}
 .plan-billing button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--s1);color:var(--mut);cursor:pointer}
 .plan-billing button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
@@ -120,9 +139,12 @@ select.org-switch{color-scheme:light}
 .plan-card{display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
 .plan-card.featured{border-color:var(--btn);box-shadow:0 0 0 1px var(--btn)}
 .plan-card h2{margin:0 0 10px;font-size:19px}.plan-price{font-size:32px;font-weight:750}.plan-price small{font-size:13px;font-weight:400;color:var(--mut)}
-.plan-card ul{display:grid;gap:10px;flex:1;margin:18px 0;padding-left:20px;color:var(--mut);font-size:14px}
-.plan-note{margin-top:20px;color:var(--mut);font-size:13px;text-align:center}
+.plan-card ul{display:grid;gap:10px;flex:1;margin:18px 0;padding:0;list-style:none;color:var(--mut);font-size:14px}
+.plan-card li{position:relative;padding-left:24px}.plan-card li::before{content:"";position:absolute;left:1px;top:7px;width:13px;height:7px;border-left:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(-45deg)}
+.plan-card>.btn{width:100%;margin-top:16px}
+.plan-note{max-width:720px;margin:24px auto 0;color:var(--mut);font-size:13px;text-align:center}
 @media(max-width:800px){.plan-grid{grid-template-columns:1fr}.plan-card{padding:18px}}
+@media(max-width:520px){.plans-page{padding:64px 14px 28px}.plans-main>h1{font-size:28px}.plan-note{font-size:12px}}
 @media(max-width:700px){.help-panel{right:12px;bottom:calc(68px + env(safe-area-inset-bottom,0px));height:min(560px,calc(100dvh - 92px))}}
 .is-collapsed .account-copy,.is-collapsed .account-chevron{display:none}
 .is-collapsed .account-toggle{justify-content:center;padding:6px 0}
@@ -266,32 +288,39 @@ function syncAuthEntryUrl(){
   var target=S.login?"/app/":"/app/?register=1";
   if(location.pathname+location.search+location.hash!==target)history.replaceState(history.state,"",target)}}
 var LOGO='<div class="logo"><i></i>SmartStock</div>';
-function authView(msg){var L=S.login,I={u:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
- $("#app").innerHTML='<div class="auth"><div class="ac"><div class="aw">'+LOGO.replace('class="logo"','class="logo" style="justify-content:center"')+'<h1>'+(L?"Sign in":"Registration")+'</h1><form id="af" novalidate>'+
+var AUTH_BACK='<a class="auth-back" href="/" aria-label="Back to landing page" title="Back to landing page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>';
+var EYE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+function passwordField(id,label,autocomplete){var name=label.toLowerCase();
+ return'<label for="'+id+'">'+label+'</label><div class="fi"><input class="password-input" id="'+id+'" type="password" required autocomplete="'+autocomplete+'"><button class="password-toggle" type="button" data-password-toggle="'+id+'" data-password-label="'+name+'" aria-label="Show '+name+'" aria-pressed="false">'+EYE_ICON+'</button></div>'}
+function bindPasswordToggles(){document.querySelectorAll("[data-password-toggle]").forEach(function(button){button.onclick=function(){var input=$("#"+button.dataset.passwordToggle),show=input.type==="password";input.type=show?"text":"password";button.setAttribute("aria-label",(show?"Hide ":"Show ")+button.dataset.passwordLabel);button.setAttribute("aria-pressed",String(show))}})}
+function authView(msg){var L=S.login,I={u:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',m:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'};
+ $("#app").innerHTML='<div class="auth">'+AUTH_BACK+'<div class="ac auth-entry"><div class="aw">'+LOGO.replace('class="logo"','class="logo" style="justify-content:center"')+'<h1>'+(L?"Sign in":"Create your account")+'</h1><form id="af" novalidate>'+
  (L?"":'<label for="bn">Business name</label><div class="fi"><input id="bn" required autocomplete="organization">'+I.u+'</div>')+
- '<label for="em">Email</label><div class="fi"><input id="em" type="email" required autocomplete="email">'+I.m+'</div><label for="pw">Password</label><div class="fi"><input id="pw" type="password" required autocomplete="'+(L?"current-password":"new-password")+'">'+I.l+'</div>'+
- (S.notice?'<div class="ok" role="status" style="margin:10px 0 0">'+esc(S.notice)+'</div>':"")+'<div class="err" role="alert" id="ae">'+esc(msg||"")+'</div><button class="go" id="ab">'+(L?"Sign in":"Register")+'</button></form>'+(L?'<button type="button" class="btn" id="fg" style="width:100%;margin-top:10px;border:0;background:none;color:var(--mut)">Forgot password?</button>':"")+
- '<div class="or">or continue with</div><div class="soc" id="gsi"></div></div>'+
- '<div class="ap"><h2>'+(L?"New here?":"Welcome back!")+'</h2><p>'+(L?"Create your business and become its owner.":"Already have an account?")+'</p><button id="sw">'+(L?"Register":"Login")+'</button></div></div></div>';
-setupGoogle();S.notice="";if($("#fg"))$("#fg").onclick=function(){recoverView("forgot")};
+ '<label for="em">Email</label><div class="fi"><input id="em" type="email" required autocomplete="email">'+I.m+'</div>'+passwordField("pw","Password",L?"current-password":"new-password")+
+ (L?"":passwordField("pw2","Retype password","new-password"))+
+ (S.notice?'<div class="ok" role="status" style="margin:10px 0 0">'+esc(S.notice)+'</div>':"")+'<div class="err" role="alert" id="ae">'+esc(msg||"")+'</div><button class="go" id="ab">'+(L?"Sign in":"Create account")+'</button></form>'+(L?'<button type="button" class="btn" id="fg" style="width:100%;margin-top:10px;border:0;background:none;color:var(--mut)">Forgot password?</button>':"")+
+ '<div class="auth-switch"><span>'+(L?"New to SmartStock?":"Already have an account?")+'</span><button type="button" id="sw">'+(L?"Create account":"Sign in")+'</button></div><div class="or">or continue with</div><div class="soc" id="gsi"></div></div></div></div>';
+setupGoogle();bindPasswordToggles();S.notice="";if($("#fg"))$("#fg").onclick=function(){recoverView("forgot")};
  $("#sw").onclick=function(){S.login=!S.login;syncAuthEntryUrl();authView()};
- $("#af").onsubmit=async function(e){e.preventDefault();var b=$("#ab"),label=L?"Sign in":"Register";buttonDots(b,L?"Signing in":"Creating account");$("#af").setAttribute("aria-busy","true");
+ $("#af").onsubmit=async function(e){e.preventDefault();var b=$("#ab"),label=L?"Sign in":"Create account";
+  $("#ae").textContent="";if(!L&&$("#pw").value!==$("#pw2").value){$("#ae").textContent="Passwords do not match.";return}
+  buttonDots(b,L?"Signing in":"Creating account");$("#af").setAttribute("aria-busy","true");
   try{var em=$("#em").value.trim(),pw=$("#pw").value;
    if(!S.login){await api("/api/register/",{method:"POST",body:{email:em,password:pw,business_name:$("#bn").value.trim()}});buttonDots(b,"Signing in")}
    await api("/api/login/",{method:"POST",body:{email:em,password:pw}});loadingScreen("Signing in to your workspace");await boot()}
   catch(x){var error=$("#ae");if(error){error.textContent=x.message;$("#af").removeAttribute("aria-busy");restoreButton(b,label)}else authView(x.message)}}}
 function loadGsi(){return new Promise(function(res,rej){if(window.google&&google.accounts)return res();var s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 function setupGoogle(){var c=$("#gsi");if(!c)return;var id=(S.cfg||{}).google_client_id;
- if(!id){c.innerHTML='<button type="button" disabled title="Not set up on this server">Google (not set up)</button>';return}
- loadGsi().then(function(){google.accounts.id.initialize({client_id:id,callback:onGoogle});google.accounts.id.renderButton(c,{theme:"outline",size:"large",text:"continue_with",width:Math.min(280,c.clientWidth||280)})}).catch(function(){c.innerHTML='<button type="button" disabled>Google is unavailable</button>'})}
+ if(!id){c.innerHTML='<button type="button" disabled title="Not set up on this server">Continue with Google (not set up)</button>';return}
+ loadGsi().then(function(){google.accounts.id.initialize({client_id:id,callback:onGoogle});google.accounts.id.renderButton(c,{theme:"outline",size:"large",shape:"pill",text:"continue_with",width:Math.min(400,c.clientWidth||400)})}).catch(function(){c.innerHTML='<button type="button" disabled>Continue with Google (unavailable)</button>'})}
 async function onGoogle(resp){loadingScreen("Signing in with Google");try{var r=await api("/api/auth/google/",{method:"POST",body:{credential:resp.credential}});if(r.needs_business)return googleBusiness(resp.credential,r.email);await boot()}catch(x){authView(x.message)}}
 function googleBusiness(cred,email){
- $("#app").innerHTML='<div class="auth"><div class="ac"><div class="aw">'+LOGO.replace('class="logo"','class="logo" style="justify-content:center"')+'<h1 style="font-size:clamp(22px,3.4vw,30px)">Name your business</h1><form id="gf" novalidate><p style="color:var(--mut);margin:0;overflow-wrap:anywhere">Signing up as '+esc(email)+'. Your business is created with you as its owner.</p><label for="gb">Business name</label><div class="fi"><input id="gb" required autocomplete="organization" maxlength="200"></div><div class="err" role="alert" id="ge"></div><button class="go" id="gk">Create my business</button></form></div><div class="ap"><h2>Changed your mind?</h2><p>Go back to the sign-in screen.</p><button id="gs">Back</button></div></div></div>';
+ $("#app").innerHTML='<div class="auth">'+AUTH_BACK+'<div class="ac"><div class="aw">'+LOGO.replace('class="logo"','class="logo" style="justify-content:center"')+'<h1 style="font-size:clamp(22px,3.4vw,30px)">Name your business</h1><form id="gf" novalidate><p style="color:var(--mut);margin:0;overflow-wrap:anywhere">Signing up as '+esc(email)+'. Your business is created with you as its owner.</p><label for="gb">Business name</label><div class="fi"><input id="gb" required autocomplete="organization" maxlength="200"></div><div class="err" role="alert" id="ge"></div><button class="go" id="gk">Create my business</button></form></div><div class="ap"><h2>Changed your mind?</h2><p>Go back to the sign-in screen.</p><button id="gs">Back</button></div></div></div>';
  $("#gs").onclick=function(){S.login=true;syncAuthEntryUrl();authView()};
  $("#gf").onsubmit=async function(e){e.preventDefault();var b=$("#gk");buttonDots(b,"Creating business");
   try{await api("/api/auth/google/",{method:"POST",body:{credential:cred,business_name:$("#gb").value.trim()}});loadingScreen("Creating your workspace");await boot()}catch(x){$("#ge").textContent=x.message;restoreButton(b,"Create my business")}}}
 function recoverView(mode,msg){var R=mode==="reset";
- $("#app").innerHTML='<div class="auth"><div class="ac"><div class="aw">'+LOGO.replace('class="logo"','class="logo" style="justify-content:center"')+'<h1 style="font-size:clamp(22px,3.4vw,30px)">'+(R?"Choose a new password":"Forgot password")+'</h1><form id="rf" novalidate>'+
+ $("#app").innerHTML='<div class="auth">'+AUTH_BACK+'<div class="ac"><div class="aw">'+LOGO.replace('class="logo"','class="logo" style="justify-content:center"')+'<h1 style="font-size:clamp(22px,3.4vw,30px)">'+(R?"Choose a new password":"Forgot password")+'</h1><form id="rf" novalidate>'+
  (R?'<label for="np">New password</label><div class="fi"><input id="np" type="password" required autocomplete="new-password"></div><label for="np2">Repeat password</label><div class="fi"><input id="np2" type="password" required autocomplete="new-password"></div>':'<p style="color:var(--mut);margin:0">Enter your email and we will send you a link to reset your password.</p><label for="rem">Email</label><div class="fi"><input id="rem" type="email" required autocomplete="email"></div>')+
  '<div class="err" role="alert" id="re">'+esc(msg||"")+'</div><div class="ok" role="status" id="rk"></div><button class="go" id="rb">'+(R?"Update password":"Send reset link")+'</button></form></div><div class="ap"><h2>Remembered it?</h2><p>Go back and sign in.</p><button id="rs">Sign in</button></div></div></div>';
  $("#rs").onclick=function(){S.reset=null;S.login=true;syncAuthEntryUrl();authView()};
@@ -376,6 +405,7 @@ var NAV_ICON={
 };
 document.addEventListener("click",function(e){var menu=$("#account-menu"),toggle=$("#account-toggle"),mobileMenu=$("#mobile-more-menu"),mobileToggle=$("#mobile-more-toggle");if(menu&&!menu.hidden&&!menu.contains(e.target)&&!toggle.contains(e.target)){menu.hidden=true;toggle.setAttribute("aria-expanded","false")}if(mobileMenu&&!mobileMenu.hidden&&!mobileMenu.contains(e.target)&&!mobileToggle.contains(e.target)){mobileMenu.hidden=true;mobileToggle.setAttribute("aria-expanded","false")}});
 function shell(){
+ if(S.view==="plans"){syncAppRoute(true);plansView();return}
  var currentOrg=orgMe(),role=currentOrg.role||"member",orgName=currentOrg.name||"Business";
  var nav=NAV.filter(function(n){return(n[0]!=="team"||["owner","admin","manager"].indexOf(role)>-1)&&(n[0]!=="settings"||["owner","admin"].indexOf(role)>-1)}).map(function(n){return'<button class="nv" data-v="'+n[0]+'" aria-label="'+n[1]+'" title="'+n[1]+'"'+(S.view===n[0]?' aria-current="page"':"")+'>'+NAV_ICON[n[0]]+'<span>'+n[1]+'</span></button>'}).join("");
  var th=["light","system","dark"].map(function(t,i){return'<button data-t="'+t+'" aria-label="'+t+' theme" aria-pressed="'+(document.documentElement.dataset.theme===t)+'">'+["☀","⚙","☾"][i]+'</button>'}).join("");
@@ -560,7 +590,8 @@ function closeHelp(){
  S.overlay=null;$("#helpWidget").hidden=true;syncAppRoute(true)}
 function plansView(){
  var plans=[["Starter",5,["1 branch","500 products","2 team members","Inventory and POS"]],["Business",12,["3 branches","Unlimited products","10 team members","Accounting and exports"],true],["Professional",25,["Unlimited branches","Custom roles and audit log","Advanced analytics","AI assistant"]]],annual=S.planBilling==="annual";
- $("#pg").innerHTML='<div class="plan-intro"><h1>Upgrade your plan</h1><p>Choose the SmartStock plan that fits your business. These are proposed launch prices; billing and plan changes are not connected yet.</p><div class="plan-billing" role="group" aria-label="Billing period"><button type="button" id="plan-monthly" aria-pressed="'+(!annual)+'">Monthly</button><button type="button" id="plan-annual" aria-pressed="'+annual+'">Annual · save two months</button></div></div><div class="plan-grid">'+plans.map(function(p){var monthly=annual?+(p[1]*10/12).toFixed(2):p[1];return'<article class="plan-card'+(p[3]?' featured':'')+'"><h2>'+p[0]+'</h2><div class="plan-price">$'+monthly+'<small> / month</small></div><small style="color:var(--mut)">'+(annual?"$"+(p[1]*10)+" billed yearly":"Billed monthly")+'</small><ul>'+p[2].map(function(feature){return'<li>'+esc(feature)+'</li>'}).join("")+'</ul><button class="btn" type="button" disabled title="Plan changes are not available yet">Coming soon</button></article>'}).join("")+'</div><p class="plan-note">Payments are not connected. You cannot purchase or change a plan here, and nothing will be charged.</p>';
+ $("#app").innerHTML='<div class="plans-page"><div class="plans-header"><button class="plans-back" id="plans-back" type="button" aria-label="Go back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button></div><main class="plans-main"><h1>Plans that grow with you</h1><div class="plan-billing" role="group" aria-label="Billing period"><button type="button" id="plan-monthly" aria-pressed="'+(!annual)+'">Monthly</button><button type="button" id="plan-annual" aria-pressed="'+annual+'">Annual · save two months</button></div><div class="plan-grid">'+plans.map(function(p){var monthly=annual?+(p[1]*10/12).toFixed(2):p[1];return'<article class="plan-card'+(p[3]?' featured':'')+'"><h2>'+p[0]+'</h2><div class="plan-price">$'+monthly+'<small> / month</small></div><small style="color:var(--mut)">'+(annual?"$"+(p[1]*10)+" billed yearly":"Billed monthly")+'</small><ul>'+p[2].map(function(feature){return'<li>'+esc(feature)+'</li>'}).join("")+'</ul><button class="btn" type="button" disabled title="Plan changes are not available yet">Coming soon</button></article>'}).join("")+'</div><p class="plan-note">Choose the SmartStock plan that fits your business. These are proposed launch prices; billing and plan changes are not connected yet.</p></main></div>';
+ $("#plans-back").onclick=function(){if(history.length>1){history.back();return}S.view="dash";S.overlay=null;shell()};
  $("#plan-monthly").onclick=function(){S.planBilling="monthly";plansView()};
  $("#plan-annual").onclick=function(){S.planBilling="annual";plansView()}
 }
