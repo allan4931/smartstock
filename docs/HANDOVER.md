@@ -74,7 +74,7 @@ Follow `docs/deployment.md` (Supabase, DNS, VPS, GitHub secrets, Vercel). Use a 
 
 ## 6. What exists and what does not
 
-Screens live in `frontend/legacy/app.html` (a single-file app). `frontend/` also holds an empty React + TypeScript + Tailwind + Vite starter that builds nothing yet: **porting the screens into it is not done**.
+Screens live in `frontend/legacy/app.html` (a single-file app), with the landing page in `frontend/legacy/landing-v2.html`. Vite builds and deploys these pages; the React + TypeScript + Tailwind starter is still only a placeholder and **porting the screens into React is not done**. Production builds require `VITE_API_URL` to be set to the HTTPS API origin.
 Detailed per-feature status and test counts: `docs/backend-status.md`.
 
 Not built: branches and stock transfers; partial refunds and invoices; closing financial periods and bank reconciliation; subscriptions and payments;

@@ -84,7 +84,7 @@ USE_TZ = True
 TIME_ZONE = "UTC"
 STATIC_URL = "static/"
 STATIC_ROOT = env("STATIC_ROOT", str(BASE_DIR / "staticfiles"))
-FRONTEND_URL = env("FRONTEND_URL", "http://localhost:5173")  # used in emailed links
+FRONTEND_URL = env("FRONTEND_URL", required=True)  # used in emailed links
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "SmartStock <no-reply@mysmartstock.online>")
 EMAIL_BACKEND = env("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")  # production sets SMTP, see .env.example
 EMAIL_HOST = env("EMAIL_HOST", "")

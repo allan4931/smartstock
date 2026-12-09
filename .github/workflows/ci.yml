@@ -16,6 +16,7 @@ jobs:
       DJANGO_SECRET_KEY: ci-only-not-a-secret
       DATABASE_URL: postgresql://user:pass@localhost:5432/ci
       ALLOWED_HOSTS: localhost
+      FRONTEND_URL: http://localhost:8000/app
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +36,8 @@ jobs:
     defaults:
       run:
         working-directory: frontend
+    env:
+      VITE_API_URL: https://api.example.invalid
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

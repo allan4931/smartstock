@@ -2,6 +2,7 @@
 <html lang="en" data-theme="system">
 <head>
 <meta charset="utf-8">
+<meta id="smartstock-api-url" name="smartstock-api-url" content="%VITE_API_URL%">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SmartStock</title>
 <script>(function(){var t="system";try{t=localStorage.getItem("ss-theme")||t}catch(e){}var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-r",d?"dark":"light")})()</script>
@@ -238,10 +239,14 @@ dialog.settings-window{width:min(980px,calc(100vw - 24px));height:min(760px,calc
 <div id="helpWidget" hidden></div>
 <script>
 var $=function(s){return document.querySelector(s)},S={tab:"sales",range:"30",cart:{},me:null,org:null,products:[],view:"dash",q:"",login:true,overlay:null,settingsTab:"profile",helpMessages:[],planBilling:"monthly"};
+var API_BASE_URL=($("#smartstock-api-url")&&$("#smartstock-api-url").content||"").trim();
+if(API_BASE_URL.indexOf("%VITE_API_URL%")!==-1)API_BASE_URL="";
+API_BASE_URL=API_BASE_URL.replace(/\/+$/,"");
+function apiUrl(path){return API_BASE_URL&&path.indexOf("/api/")===0?API_BASE_URL+path:path}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function ck(n){var m=document.cookie.match("(?:^|; )"+n+"=([^;]*)");return m?decodeURIComponent(m[1]):""}
 async function api(path,o){o=o||{};var h={"Content-Type":"application/json","X-CSRFToken":ck((S.cfg&&S.cfg.csrf_cookie_name)||"csrftoken")};
- var r;try{r=await fetch(path,{method:o.method||"GET",headers:h,credentials:"same-origin",body:o.body?JSON.stringify(o.body):undefined})}catch(x){var ne=new Error("You are offline or SmartStock cannot be reached.");ne.network=true;throw ne}
+ var r;try{r=await fetch(apiUrl(path),{method:o.method||"GET",headers:h,credentials:"include",body:o.body?JSON.stringify(o.body):undefined})}catch(x){var ne=new Error("You are offline or SmartStock cannot be reached.");ne.network=true;throw ne}
  var d=null;try{d=await r.json()}catch(e){}
  if(!r.ok){var m=d&&(d.detail||Object.values(d).flat().join(" "));var e=new Error(m||"Request failed ("+r.status+").");e.status=r.status;throw e}return d}
 /* ---- offline support: data cached in IndexedDB, sales queued and uploaded later (the server ignores repeats of the same client_id) ---- */
@@ -641,7 +646,7 @@ function teamView(){$("#pg").innerHTML='<h1>Team</h1><div id="iv"></div><h2 styl
 function canExport(){return can("reports.export")}
 function exb(kind){return canExport()?'<button class="btn sm" data-ex="'+kind+'">Export CSV</button> <button class="btn sm" data-pdf="'+kind+'">Export PDF</button>':""}
 async function download(url,name,btn){btn.disabled=true;
- try{var r=await fetch(url,{credentials:"same-origin"});
+ try{var r=await fetch(apiUrl(url),{credentials:"include"});
   if(!r.ok){var d=null;try{d=await r.json()}catch(e){}throw new Error((d&&d.detail)||(r.status===403?"You do not have permission to export.":"Export failed ("+r.status+")."))}
   var u=URL.createObjectURL(await r.blob()),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u)}
  catch(x){alert(x.message)}btn.disabled=false}

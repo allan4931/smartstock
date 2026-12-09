@@ -18,4 +18,11 @@ Layout per environment: `/var/www/smartstock/<env>/{app,venv,static,.env}`.
 Create environments `production` and `sandbox` with secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS` (output of `ssh-keyscan <host>`). Protect `main` and `develop` and require the CI check. Pushes to `develop` deploy sandbox; pushes to `main` deploy production.
 
 ## 5. Vercel
-Import the repo, root directory `frontend`, production branch `main`. Set `VITE_API_URL` (and `VITE_CSRF_COOKIE_NAME=sandbox_csrftoken` for the sandbox/preview environment).
+Import the repo, root directory `frontend`, production branch `main`. The build serves the landing page at `/` and the app for app routes; it requires `VITE_API_URL` to be set to an HTTPS API origin.
+
+- Production: `VITE_API_URL=https://api.mysmartstock.online`
+- Preview/sandbox: `VITE_API_URL=https://sandbox-api.mysmartstock.online`
+
+Set these as Vercel environment variables for the matching environments. Do not rely on a local `.env` file being present in Vercel. The sandbox backend must set `CSRF_COOKIE_NAME=sandbox_csrftoken`. Use a stable custom sandbox frontend hostname under the same parent domain as its API; Vercel's default `vercel.app` preview host cannot use the shared-domain session and CSRF cookies.
+
+Production backend settings require `FRONTEND_URL=https://app.mysmartstock.online`, matching entries in `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS`, and `COOKIE_DOMAIN=.mysmartstock.online`; configure equivalent values for sandbox. These are validated when production settings load. See `backend/.env.example`.

@@ -3,7 +3,10 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/", "destination": "/legacy/landing-v2.html" },
+    { "source": "/(.*)", "destination": "/legacy/app.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
