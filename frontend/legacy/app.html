@@ -5,6 +5,7 @@
 <meta id="smartstock-api-url" name="smartstock-api-url" content="%VITE_API_URL%">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SmartStock</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0A'/%3E%3Cpath d='M7 20l9 4 9-4M7 15l9 4 9-4' stroke='%23FB923C' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 6l9 4-9 4-9-4z' fill='%23F97316'/%3E%3C/svg%3E">
 <script>(function(){var t="system";try{t=localStorage.getItem("ss-theme")||t}catch(e){}var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme:dark)").matches);document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-r",d?"dark":"light")})()</script>
 <style>
 :root{--or:#F97316;--bg:#F8FAFC;--s1:#fff;--s2:#F1F5F9;--ink:#111827;--mut:#64748B;--line:#E2E8F0;--btn:#C2410C;--ok:#15803D;--warn:#B45309;--err:#B91C1C;--side-bg:#F1F5F9;--side-ink:#334155;--side-muted:#64748B;--side-border:#E2E8F0;--side-hover:#E2E8F0;--side-active:#E2E8F0;--side-active-ink:#111827;--side-brand:#fff;--side-control-bg:#fff;--side-control-border:#CBD5E1;--side-menu-bg:#fff;--side-menu-ink:#334155;--side-menu-muted:#64748B;--side-menu-hover:#F1F5F9;--side-separator:#E2E8F0;--side-role-border:#CBD5E1;--side-org-avatar:#E0E7FF;--side-org-avatar-ink:#3730A3;--side-shadow:0 12px 36px rgba(0,0,0,.12)}
@@ -18,7 +19,7 @@ h1,h2{margin:0;line-height:1.2}h1{font-size:clamp(22px,4vw,28px)}
 input,select,textarea{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;font:inherit}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .err{color:var(--err);font-size:14px;margin-top:10px;min-height:1.2em}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}.logo i{width:26px;height:26px;border-radius:7px;background:#0A0A0A;display:grid;place-items:center}.logo i::after{content:"";width:12px;height:12px;background:var(--or);transform:rotate(45deg) scale(.8)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}.logo .brand-mark{width:26px;height:26px;flex:none;border-radius:7px}.logo .brand-name{font-weight:800}.logo .brand-name span{color:var(--mut);font-weight:600}
 .auth{min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 50% at 85% 10%,rgba(249,115,22,.22),transparent),radial-gradient(50% 50% at 0 100%,rgba(251,191,36,.14),transparent),var(--bg)}.auth .card{width:100%;max-width:420px}
 .auth-back{position:fixed;z-index:10;top:calc(12px + env(safe-area-inset-top,0px));left:20px;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--s1) 78%,transparent);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.12);transition:transform .2s ease,background .2s ease}
 .auth-back:hover{transform:translateX(-2px);background:var(--s1)}
@@ -28,7 +29,7 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .aw{grid-column:1;padding:40px}
 .auth-entry .aw{grid-column:1}
 .aw h1{text-align:center;font-size:clamp(26px,4vw,34px);margin:18px 0 18px}
-.auth-switch{display:flex;justify-content:center;align-items:center;gap:6px;margin:18px 0 0;color:var(--mut);font-size:14px}
+.auth-switch{display:flex;justify-content:center;align-items:center;gap:6px;margin:14px 0 0;color:var(--mut);font-size:14px}
 .auth-switch button{padding:4px;border:0;background:none;color:var(--btn);font:inherit;font-weight:700;cursor:pointer}
 .fi{position:relative}.fi input{padding-right:46px}.fi svg{position:absolute;right:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
 .fi input.password-input{padding-right:54px}
@@ -53,11 +54,12 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .sk-title{width:220px;height:30px}.sk-card{height:92px}.sk-chart{height:230px}
 @keyframes skeleton-shimmer{to{background-position:-200% 0}}
 .boot-skeleton[aria-busy=true]{cursor:progress}
-.or{text-align:center;color:var(--mut);font-size:13px;margin:18px 0 10px}
+.or{text-align:center;color:var(--mut);font-size:13px;margin:16px 0 10px}
 .soc{display:flex;width:100%;justify-content:center}.soc>div,.soc iframe{max-width:100%}.soc button{width:100%;min-height:50px;padding:0 18px;border-radius:99px;border:1px solid #DADCE0;background:#fff;color:#1F1F1F;font-weight:600;cursor:not-allowed}
 .ap{grid-column:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px;box-shadow:inset 1px 0 var(--line);background:var(--s1);color:var(--ink)}
 .ap h2{font-size:clamp(26px,3.4vw,34px)}.ap p{margin:10px 0 20px;color:var(--mut)}.ap>button{min-height:46px;padding:0 34px;border-radius:99px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
 @media(max-width:760px){.ac{grid-template-columns:1fr}.aw{grid-column:1;padding:28px 20px 24px}.ap{grid-column:1;box-shadow:none;border-top:1px solid var(--line);padding:28px 20px}}
+@media(max-width:540px){.auth{place-items:start center;padding:calc(68px + env(safe-area-inset-top,0px)) 14px calc(20px + env(safe-area-inset-bottom,0px))}.auth-back{left:max(14px,env(safe-area-inset-left,0px))}.ac.auth-entry{width:100%;border-radius:22px}.auth-entry .aw{padding:20px 16px 18px}.auth-entry .aw h1{margin:10px 0;font-size:26px}.auth-entry .aw label{margin:7px 0 2px;font-size:13px}.auth-entry .err{min-height:0;margin-top:6px}.auth-entry .go{margin-top:8px}.auth-entry .or{margin:10px 0 6px}.auth-entry .auth-switch{flex-wrap:wrap;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.auth-back{transition:none!important}.auth-back:hover{transform:none}}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px}
 /* shell: fixed dark sidebar on desktop, top bar + bottom tabs on small screens */
@@ -65,14 +67,13 @@ label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
 .shell.is-collapsed{grid-template-columns:76px 1fr}
 aside{background:var(--side-bg);color:var(--side-ink);border-right:1px solid var(--side-border);padding:20px 10px 12px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:8px}
 aside .logo{color:var(--side-ink);padding:0 10px 14px}
-aside .logo i{background:var(--side-brand)}
 .side-brand{padding-bottom:4px}
 .side-brand-row{display:flex;align-items:center;justify-content:space-between;gap:4px}
 .side-collapse{display:grid;place-items:center;flex:none;width:38px;height:38px;border:0;border-radius:9px;background:transparent;color:var(--side-muted);cursor:pointer}
 .side-collapse:hover{background:var(--side-menu-hover);color:var(--side-active-ink)}
 .side-collapse svg{width:18px;height:18px}
 .is-collapsed .side-brand-row{flex-direction:column;justify-content:center}
-.is-collapsed .side-brand-row .logo{justify-content:center;padding:0 0 8px;font-size:0}
+.is-collapsed .side-brand-row .logo{justify-content:center;padding:0 0 8px;font-size:0}.is-collapsed .side-brand-row .logo .brand-name{display:none}
 .is-collapsed .side-brand-row .side-collapse{margin:0 auto}
 .org-switch{display:flex;align-items:center;gap:10px;width:100%;min-width:0;height:42px;padding:0 10px;border:1px solid var(--side-control-border);border-radius:9px;background:var(--side-control-bg);color:var(--side-ink);font:inherit;text-align:left}
 select.org-switch{color-scheme:light}
@@ -195,27 +196,65 @@ dialog.settings-window{width:min(980px,calc(100vw - 24px));height:min(760px,calc
 .settings-close{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:22px;cursor:pointer}
 .settings-close:hover{background:var(--s2);color:var(--ink)}
 .settings-layout{display:grid;grid-template-columns:210px minmax(0,1fr);flex:1;min-height:0}
-.settings-sidebar{padding:16px 12px;background:var(--s2);border-right:1px solid var(--line);overflow:auto}
+.settings-sidebar{position:static;height:auto;min-height:0;padding:16px 12px;background:var(--s2);border-right:1px solid var(--line);overflow:auto}
 .settings-search{min-height:38px;margin-bottom:12px;font-size:13px}
 .settings-options{display:grid;gap:3px}
-.settings-tab{display:flex;align-items:center;width:100%;min-height:38px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.settings-tab{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.settings-tab svg{width:16px;height:16px;flex:none;color:var(--mut)}
 .settings-tab[hidden]{display:none}
 .settings-tab:hover,.settings-tab[aria-current=page]{background:var(--line)}
-.settings-content{min-width:0;padding:24px;overflow:auto}
-.settings-content h3{margin:0 0 6px;font-size:16px}
+.settings-nav-divider{height:1px;margin:9px 8px;background:var(--line)}
+.settings-content{min-width:0;padding:24px;overflow:auto;scrollbar-color:var(--line) var(--s1);scrollbar-width:thin}
+.settings-content::-webkit-scrollbar{width:8px;height:8px}
+.settings-content::-webkit-scrollbar-track{background:var(--s1)}
+.settings-content::-webkit-scrollbar-thumb{border-radius:8px;background:var(--line)}
+.settings-content h3{margin:0 0 6px;font-size:18px}
 .settings-description{margin:0 0 18px;color:var(--mut);font-size:13px}
-.settings-theme-options{display:grid;gap:8px;max-width:520px}
+.settings-section+.settings-section{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.settings-section h4{margin:0 0 4px;font-size:15px}
+.settings-section-description{margin:0 0 8px;color:var(--mut);font-size:13px}
+.settings-rows{display:block}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:62px;padding:12px 0;border-bottom:1px solid var(--line)}
+.settings-row-copy{min-width:0}
+.settings-row-copy label,.settings-row-copy b{display:block;margin:0;font-size:14px;font-weight:500}
+.settings-row-copy small{display:block;color:var(--mut);font-size:12px}
+.settings-control{display:flex;align-items:center;justify-content:flex-end;gap:8px;width:min(300px,48%);flex:none}
+.settings-control input,.settings-control select{min-height:38px;padding:6px 10px}
+.settings-control input[readonly]{color:var(--mut)}
+.settings-control input[type=checkbox]{width:18px;height:18px;min-height:18px;padding:0;flex:none}
+.settings-control .settings-days{justify-content:flex-end}
+.settings-theme-options{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--s2)}
 .settings-theme-options button{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--s1);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .settings-theme-options button[aria-pressed=true]{border-color:var(--btn);box-shadow:0 0 0 1px var(--btn)}
+.settings-theme-options button{min-height:36px;border-color:transparent;background:transparent}
+.settings-theme-options button[aria-pressed=true]{border-color:var(--line);background:var(--s1);box-shadow:none}
+.settings-theme-options button span+span{display:none}
 .settings-pref{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .settings-pref input{width:18px;min-height:18px;height:18px;flex:none}
 .settings-pref span{display:grid}
 .settings-pref small{color:var(--mut);font-size:12px}
-@media(max-width:640px){dialog.settings-window{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border-radius:0}.settings-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.settings-sidebar{padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.settings-search{display:none}.settings-options{display:flex;overflow-x:auto}.settings-tab{flex:none;width:auto;white-space:nowrap}.settings-content{padding:18px}}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.settings-card{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--s2)}
+.settings-card h4{margin:0 0 4px;font-size:14px}
+.settings-card p{margin:0;color:var(--mut);font-size:13px}
+.settings-save{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.settings-save .ok{margin-left:0}
+.settings-days{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.settings-days button{min-width:42px;min-height:40px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:var(--s1);color:var(--mut);font:inherit;font-weight:600;cursor:pointer}
+.settings-days button[aria-pressed=true]{border-color:var(--btn);background:var(--btn);color:#fff}
+.wellbeing-reminder{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(520px,calc(100vw - 32px));padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--s1);box-shadow:0 12px 36px #0004}
+.wellbeing-reminder[hidden]{display:none}
+.wellbeing-reminder strong{display:block}
+.wellbeing-reminder span{display:block;color:var(--mut);font-size:13px}
+.wellbeing-actions{display:flex;gap:8px;flex:none}
+.wellbeing-actions .btn{min-height:38px;padding:0 10px;font-size:13px}
+.dashboard-greeting{margin:4px 0 0;color:var(--mut);font-size:14px}
+@media(max-width:640px){.wellbeing-reminder{right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:calc(100vw - 24px);align-items:flex-start;flex-direction:column;gap:10px}.wellbeing-actions{width:100%}.wellbeing-actions .btn{flex:1}}
+@media(max-width:640px){dialog.settings-window{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;border-radius:0}.settings-layout{display:flex;flex-direction:column}.settings-sidebar{display:block;flex:none;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.settings-search{display:none}.settings-options{display:flex;overflow-x:auto;scrollbar-width:none}.settings-options::-webkit-scrollbar{display:none}.settings-tab{flex:none;width:auto;white-space:nowrap}.settings-content{flex:1 1 0;min-height:0;padding:18px}.settings-row{align-items:flex-start;flex-direction:column;gap:8px}.settings-control{width:100%;max-width:none;justify-content:flex-start}.settings-control input,.settings-control select{width:100%}.settings-control .settings-days{justify-content:flex-start}}
 .seg{display:flex;gap:4px}.seg button{min-width:40px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--s1);color:var(--mut);cursor:pointer}.seg button[aria-pressed=true]{background:var(--s2);color:var(--ink)}
 @media(max-width:760px){
  .boot-skeleton{grid-template-columns:1fr}.boot-aside{display:none}.boot-top{height:58px;padding:0 14px}.boot-page{padding:18px 14px}.boot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.boot-charts{grid-template-columns:1fr}.sk-chart{height:180px}
- .shell{grid-template-columns:1fr}aside{display:none}.top .logo{display:flex}
+ .shell{grid-template-columns:1fr}.shell>aside{display:none}.top .logo{display:flex}
  .mobile-more-toggle{display:inline-flex}.mobile-more-menu{display:block;position:absolute;top:calc(100% - 4px);right:12px;z-index:20;width:190px;padding:6px;border:1px solid var(--line);border-radius:11px;background:var(--s1);box-shadow:0 12px 36px #0004}
  .top .mobile-org{display:block;max-width:42vw;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .top select.mobile-org{display:block;max-width:none;flex:1}
@@ -234,11 +273,12 @@ dialog.settings-window{width:min(980px,calc(100vw - 24px));height:min(760px,calc
 </head>
 <body>
 <div id="app"><div class="boot-skeleton" role="status" aria-busy="true"><span class="sr-only">Loading SmartStock</span><div class="boot-aside" aria-hidden="true"><i class="sk sk-brand"></i><i class="sk sk-nav"></i><i class="sk sk-nav"></i><i class="sk sk-nav"></i><i class="sk sk-nav"></i></div><div class="boot-main" aria-hidden="true"><div class="boot-top"><i class="sk sk-top"></i></div><div class="boot-page"><i class="sk sk-title"></i><div class="boot-grid"><i class="sk sk-card"></i><i class="sk sk-card"></i><i class="sk sk-card"></i><i class="sk sk-card"></i></div><div class="boot-charts"><i class="sk sk-chart"></i><i class="sk sk-chart"></i></div></div></div></div></div>
+<div id="wellbeingReminder" class="wellbeing-reminder" hidden role="status" aria-live="polite"></div>
 <dialog id="dg"></dialog>
 <dialog id="settingsDialog" aria-label="Settings"></dialog>
 <div id="helpWidget" hidden></div>
 <script>
-var $=function(s){return document.querySelector(s)},S={tab:"sales",range:"30",cart:{},me:null,org:null,products:[],view:"dash",q:"",login:true,overlay:null,settingsTab:"profile",helpMessages:[],planBilling:"monthly"};
+var $=function(s){return document.querySelector(s)},S={tab:"sales",range:"30",cart:{},me:null,accountProfile:null,org:null,products:[],view:"dash",q:"",login:true,overlay:null,settingsTab:"profile",helpMessages:[],planBilling:"monthly"};
 var API_BASE_URL=($("#smartstock-api-url")&&$("#smartstock-api-url").content||"").trim();
 if(!/^https?:\/\//i.test(API_BASE_URL))API_BASE_URL="";
 API_BASE_URL=API_BASE_URL.replace(/\/+$/,"");
@@ -305,7 +345,7 @@ function syncAuthEntryUrl(){
  if(location.pathname.replace(/\/+$/,"")==="/app"){
   var target=S.login?"/app/":"/app/?register=1";
   if(location.pathname+location.search+location.hash!==target)history.replaceState(history.state,"",target)}}
-var LOGO='<div class="logo"><i></i>SmartStock</div>';
+var LOGO='<div class="logo"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0A0A0A"/><path d="M7 20l9 4 9-4M7 15l9 4 9-4" stroke="#FB923C" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 6l9 4-9 4-9-4z" fill="#F97316"/></svg><span class="brand-name">Smart<span>Stock</span></span></div>';
 var AUTH_BACK='<a class="auth-back" href="/" aria-label="Back to landing page" title="Back to landing page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>';
 var EYE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
 function passwordField(id,label,autocomplete){var name=label.toLowerCase();
@@ -317,7 +357,7 @@ function authView(msg){var L=S.login,I={u:'<svg viewBox="0 0 24 24" fill="none" 
  '<label for="em">Email</label><div class="fi"><input id="em" type="email" required autocomplete="email">'+I.m+'</div>'+passwordField("pw","Password",L?"current-password":"new-password")+
  (L?"":passwordField("pw2","Retype password","new-password"))+
  (S.notice?'<div class="ok" role="status" style="margin:10px 0 0">'+esc(S.notice)+'</div>':"")+'<div class="err" role="alert" id="ae">'+esc(msg||"")+'</div><button class="go" id="ab">'+(L?"Sign in":"Create account")+'</button></form>'+(L?'<button type="button" class="btn" id="fg" style="width:100%;margin-top:10px;border:0;background:none;color:var(--mut)">Forgot password?</button>':"")+
- '<div class="auth-switch"><span>'+(L?"New to SmartStock?":"Already have an account?")+'</span><button type="button" id="sw">'+(L?"Create account":"Sign in")+'</button></div><div class="or">or continue with</div><div class="soc" id="gsi"></div></div></div></div>';
+ '<div class="or">or</div><div class="soc" id="gsi"></div><div class="auth-switch"><span>'+(L?"New to SmartStock?":"Already have an account?")+'</span><button type="button" id="sw">'+(L?"Create account":"Sign in")+'</button></div></div></div></div>';
 setupGoogle();bindPasswordToggles();S.notice="";if($("#fg"))$("#fg").onclick=function(){recoverView("forgot")};
  $("#sw").onclick=function(){S.login=!S.login;syncAuthEntryUrl();authView()};
  $("#af").onsubmit=async function(e){e.preventDefault();var b=$("#ab"),label=L?"Sign in":"Create account";
@@ -349,7 +389,7 @@ function recoverView(mode,msg){var R=mode==="reset";
    else{var r=await api("/api/password-reset/",{method:"POST",body:{email:$("#rem").value.trim()}});$("#rk").textContent=r.detail;$("#rf").removeAttribute("aria-busy");restoreButton(b,label)}}
   catch(x){$("#re").textContent=x.message;$("#rf").removeAttribute("aria-busy");restoreButton(b,label)}}}
 async function takeInvite(){var t=null;try{t=sessionStorage.getItem("ss-invite")}catch(e){}if(!t)return;try{sessionStorage.removeItem("ss-invite")}catch(e){}
- try{var r=await api("/api/invitations/accept/",{method:"POST",body:{token:t}}),me=await api("/api/me/");if(!validMe(me))throw new Error("The API returned an invalid account response.");S.me=me;S.org=r.organisation_id;S.notice="You joined "+r.organisation+"."}catch(x){S.notice=x.message}}
+ try{var r=await api("/api/invitations/accept/",{method:"POST",body:{token:t}}),me=await api("/api/me/");if(!validMe(me))throw new Error("The API returned an invalid account response.");S.me=me;S.accountProfile=me.profile||null;S.org=r.organisation_id;S.notice="You joined "+r.organisation+"."}catch(x){S.notice=x.message}}
 function renderVb(){var v=$("#vb");if(!v)return;var n=S.notice;S.notice="";
  if(n){v.className="ob";v.innerHTML="<span></span>";v.firstChild.textContent=n;return}
  if(S.me&&S.me.email_verified===false&&!S.offline){v.className="ob";v.innerHTML='<span>Please verify your email address. We sent you a link.</span><button class="btn sm" id="vr">Resend email</button>';
@@ -360,12 +400,12 @@ async function boot(){
   try{
    var me=await api("/api/me/");
    if(!validMe(me))throw new Error("The API returned an invalid account response.");
-   S.me=me;kvSet("me",S.me);S.offline=false
+   S.me=me;S.accountProfile=me.profile||null;kvSet("me",S.me);S.offline=false
   }catch(x){
    if(x.status===401||x.status===403){S.me=null;authView();return}
    var c=x.network?await kvGet("me"):null;
    if(!validMe(c)){startupError(x.message);return}
-   S.me=c;S.offline=true
+   S.me=c;S.accountProfile=c.profile||null;S.offline=true
   }
   if(!S.offline)await takeInvite();
   if(!validMe(S.me))throw new Error("The API returned an invalid account response.");
@@ -445,7 +485,7 @@ function shell(){
  var collapsed=false;try{collapsed=localStorage.getItem("ss-sidebar-collapsed")==="1"}catch(e){}
  var collapseIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 10l-2 2 2 2"/></svg>';
  $("#app").innerHTML='<div class="shell'+(collapsed?' is-collapsed':'')+'"><aside><div class="side-brand"><div class="side-brand-row">'+LOGO+'<button class="side-collapse" type="button" data-sidebar-toggle aria-label="'+(collapsed?"Expand":"Collapse")+' sidebar" title="'+(collapsed?"Expand":"Collapse")+' sidebar">'+collapseIcon+'</button></div></div>'+orgSwitch+'<div class="side-section">Workspace</div><nav class="side-nav" aria-label="Main">'+nav+'</nav><div class="side-footer"><button class="nv" type="button" data-logout aria-label="Sign out" title="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Sign out</span></button></div></aside><div class="main"><div class="top">'+LOGO+mobileOrg+'<span class="sp"></span><button class="btn sm bell" id="bl" aria-label="Notifications '+(alerts().length)+' new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg>'+(alerts().length?'<b>'+alerts().length+'</b>':"")+'</button><div class="seg">'+th+'</div><button class="btn sm mobile-logout" type="button" data-logout>Sign out</button></div><div id="vb" role="status"></div><div id="ob" role="status"></div><div class="page" id="pg"></div></div></div><nav class="tabs" aria-label="Main">'+nav.replace(">Dashboard</span>",">Home</span>")+'</nav>';
- document.querySelector(".top").insertAdjacentHTML("beforeend",'<button class="btn sm mobile-more-toggle" type="button" id="mobile-more-toggle" aria-haspopup="menu" aria-controls="mobile-more-menu" aria-expanded="false">More</button><div class="mobile-more-menu" id="mobile-more-menu" role="menu" hidden><button type="button" role="menuitem" data-mobile-help>Help</button><button type="button" role="menuitem" data-mobile-upgrade>Upgrade plan</button></div>');
+ document.querySelector(".top").insertAdjacentHTML("beforeend",'<button class="btn sm mobile-more-toggle" type="button" id="mobile-more-toggle" aria-haspopup="menu" aria-controls="mobile-more-menu" aria-expanded="false">More</button><div class="mobile-more-menu" id="mobile-more-menu" role="menu" hidden><button type="button" role="menuitem" data-mobile-settings>Settings</button><button type="button" role="menuitem" data-mobile-help>Help</button><button type="button" role="menuitem" data-mobile-upgrade>Upgrade plan</button></div>');
  var settingsButton=document.querySelector('.side-nav [data-v="settings"]');
  if(settingsButton)settingsButton.remove();
  var sideFooter=document.querySelector(".side-footer"),accountEmail=S.me.email||"Account",accountInitial=(accountEmail.charAt(0)||orgName.trim().charAt(0)||"S").toUpperCase();
@@ -457,6 +497,7 @@ function shell(){
  document.querySelectorAll("[data-account-upgrade]").forEach(function(b){b.onclick=function(){accountMenu.hidden=true;accountToggle.setAttribute("aria-expanded","false");navigateView("plans")}});
  var mobileMoreToggle=$("#mobile-more-toggle"),mobileMoreMenu=$("#mobile-more-menu");
  mobileMoreToggle.onclick=function(){mobileMoreMenu.hidden=!mobileMoreMenu.hidden;this.setAttribute("aria-expanded",String(!mobileMoreMenu.hidden))};
+ document.querySelectorAll("[data-mobile-settings]").forEach(function(b){b.onclick=function(){mobileMoreMenu.hidden=true;mobileMoreToggle.setAttribute("aria-expanded","false");settingsView("profile")}});
  document.querySelectorAll("[data-mobile-help]").forEach(function(b){b.onclick=function(){mobileMoreMenu.hidden=true;mobileMoreToggle.setAttribute("aria-expanded","false");openHelp()}});
  document.querySelectorAll("[data-mobile-upgrade]").forEach(function(b){b.onclick=function(){mobileMoreMenu.hidden=true;mobileMoreToggle.setAttribute("aria-expanded","false");navigateView("plans")}});
  var collapseButton=document.querySelector("[data-sidebar-toggle]"),sidebar=document.querySelector(".shell");
@@ -465,7 +506,7 @@ function shell(){
  document.querySelectorAll(".seg button").forEach(function(b){b.onclick=function(){theme(b.dataset.t);shell()}});
  ["os","os-mobile"].forEach(function(id){var select=$("#"+id);if(select)select.onchange=async function(){S.org=+this.value;S.helpMessages=[];$("#helpWidget").hidden=true;await load();shell();openRoutedOverlay()}});
  $("#bl").onclick=notifs;
- document.querySelectorAll("[data-logout]").forEach(function(b){b.onclick=async function(){var q=(await kvGet(qk()))||[];if(q.length&&!confirm(q.length+" sale(s) are still waiting to upload. They stay on this device until you sign in again. Sign out anyway?"))return;try{await api("/api/logout/",{method:"POST"})}catch(e){}await kvSet("me",null);await kvSet("products:"+S.org,null);S.org=null;S.me=null;S.overlay=null;S.helpMessages=[];S.login=true;S.view="dash";S.tab="sales";$("#helpWidget").hidden=true;history.replaceState(null,"","/app/");authView()}});
+ document.querySelectorAll("[data-logout]").forEach(function(b){b.onclick=async function(){var q=(await kvGet(qk()))||[];if(q.length&&!confirm(q.length+" sale(s) are still waiting to upload. They stay on this device until you sign in again. Sign out anyway?"))return;try{await api("/api/logout/",{method:"POST"})}catch(e){}await kvSet("me",null);await kvSet("products:"+S.org,null);hideWellbeingReminder(0);S.org=null;S.me=null;S.accountProfile=null;S.overlay=null;S.helpMessages=[];S.login=true;S.view="dash";S.tab="sales";$("#helpWidget").hidden=true;history.replaceState(null,"","/app/");authView()}});
  V()[S.view]();renderBar();renderVb();syncAppRoute(true)}
 function V(){return{dash:dash,pos:pos,money:moneyView,team:teamView,settings:settingsView,products:products,stock:products,plans:plansView}}
 function taxRate(){var o=S.me.organisations.filter(function(x){return x.id===S.org})[0];return +(o&&o.tax_rate||0)}
@@ -518,17 +559,17 @@ function notifs(){var d=$("#dg"),L=alerts(),f=nprefs();
  d.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){var a=L[+b.dataset.go];d.close();navigateView(a.v,a.tab)}});
  d.querySelectorAll("[data-pf]").forEach(function(c){c.onchange=function(){var p=nprefs();p[c.dataset.pf]=c.checked;try{localStorage.setItem("ss-notif",JSON.stringify(p))}catch(e){}shell();notifs()}});
  $("#nx").onclick=function(){d.close()};if(!d.open)d.showModal()}
+function settingsIcon(key){var paths={profile:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',billing:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',appearance:'<path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.1-2.5H18a3 3 0 0 0 3-3c0-5.1-4-9.2-9-9.2Z"/><path d="M7.5 10h.01M10 6.8h.01M15 7.5h.01"/>',notifications:'<path d="M18 9a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/>',wellbeing:'<path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.8 2.4Z"/>'};return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[key]+'</svg>'}
 function settingsView(tab){
- var sections=[["profile","Business profile"],["appearance","Appearance"],["notifications","Notifications"]],role=myRole();
+ var sections=[["profile","Profile"],["billing","Billing"],["appearance","Appearance"],["notifications","Notifications"],["wellbeing","Wellbeing"]];
  var alreadySettingsRoute=location.pathname.indexOf("/settings")===0||location.hash.indexOf("#/settings")===0;
- if(role!=="owner"&&role!=="admin")sections=sections.filter(function(x){return x[0]!=="profile"});
  if(S.view==="settings")S.view="dash";
  S.overlay="settings";
  S.settingsTab=tab||S.settingsTab||(sections[0]||[])[0]||"appearance";
  if(!sections.some(function(x){return x[0]===S.settingsTab}))S.settingsTab=sections[0][0];
  var d=$("#settingsDialog");
  d.className="settings-window";
- d.innerHTML='<div class="settings-shell"><div class="settings-head"><h2>Settings</h2><button class="settings-close" type="button" aria-label="Close settings" data-settings-close>×</button></div><div class="settings-layout"><aside class="settings-sidebar"><input class="settings-search" id="settings-search" type="search" placeholder="Search settings" aria-label="Search settings"><nav class="settings-options" aria-label="Settings sections">'+sections.map(function(x){return'<button class="settings-tab" type="button" data-settings-tab="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</nav></aside><section class="settings-content" id="settings-content"></section></div></div>';
+ d.innerHTML='<div class="settings-shell"><div class="settings-head"><h2>Settings</h2><button class="settings-close" type="button" aria-label="Close settings" data-settings-close>×</button></div><div class="settings-layout"><aside class="settings-sidebar"><input class="settings-search" id="settings-search" type="search" placeholder="Search" aria-label="Search settings"><nav class="settings-options" aria-label="Settings sections">'+sections.map(function(x){var divider=x[0]==="appearance"||x[0]==="wellbeing"?'<div class="settings-nav-divider" role="separator"></div>':"";return divider+'<button class="settings-tab" type="button" data-settings-tab="'+x[0]+'">'+settingsIcon(x[0])+'<span>'+x[1]+'</span></button>'}).join("")+'</nav></aside><section class="settings-content" id="settings-content"></section></div></div>';
  if(!d.open)d.showModal();
  syncAppRoute(alreadySettingsRoute);
  d.onclose=function(){if(S.overlay==="settings"){S.overlay=null;syncAppRoute(true)}};
@@ -542,25 +583,89 @@ function renderSettingsSection(tab){
  S.settingsTab=tab;syncAppRoute(true);
  d.querySelectorAll("[data-settings-tab]").forEach(function(b){if(b.dataset.settingsTab===tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
  if(tab==="profile"){
-  var F=[["name","Business name","text"],["business_type","Business type","text"],["email","Business email","email"],["phone","Phone","tel"],["country","Country","text"],["currency","Currency code","text"],["timezone","Time zone","text"],["tax_rate","Tax rate (%)","number"],["address","Address","text"]];
-  content.innerHTML='<h3>Business profile</h3><p class="settings-description">Manage the details used across your SmartStock workspace.</p><div id="sf"><div class="empty">Loading business details…</div></div>';
-  api("/api/orgs/"+S.org+"/settings/").then(function(o){if(!$("#sf"))return;
-   $("#sf").innerHTML='<form id="sfm" novalidate><div class="sg">'+F.map(function(f){return'<div><label for="st_'+f[0]+'">'+f[1]+'</label><input id="st_'+f[0]+'" type="'+f[2]+'"'+(f[2]==="number"?' min="0" max="100" step="0.01" inputmode="decimal"':"")+' value="'+esc(o[f[0]])+'"></div>'}).join("")+'</div><div class="err" id="se" role="alert"></div><button class="btn p">Save changes</button><span class="ok" id="sok" role="status">'+(S.flash||"")+'</span></form>';S.flash="";
-   $("#sfm").onsubmit=async function(e){e.preventDefault();var b=this.querySelector("button");b.disabled=true;$("#se").textContent="";var body={};F.forEach(function(f){body[f[0]]=$("#st_"+f[0]).value});
-    try{await api("/api/orgs/"+S.org+"/settings/",{method:"PATCH",body:body});S.me=await api("/api/me/");S.flash="Saved.";var openedFromModal=S.view!=="settings";shell();if(openedFromModal)settingsView("profile")}catch(x){$("#se").textContent=x.message;b.disabled=false}}})
-   .catch(function(x){var sf=$("#sf");if(sf)sf.innerHTML='<div class="empty">'+(x.status===403?"Only owners and administrators can change business settings.":esc(x.message))+'</div>'});
+  var role=myRole(),canEditBusiness=role==="owner"||role==="admin";
+  content.innerHTML='<h3>Profile</h3><p class="settings-description">Manage your personal details and shared business information in one place.</p><section class="settings-section"><h4>Personal details</h4><p class="settings-section-description">These details sync with your account.</p><div id="account-profile-panel"><div class="empty">Loading profile…</div></div></section><section class="settings-section"><h4>Business details</h4><p class="settings-section-description">Shared details used across your SmartStock workspace.</p><div id="business-profile-panel"><div class="empty">Loading business details…</div></div></section>';
+  api("/api/profile/").then(function(o){var panel=$("#account-profile-panel");if(!panel)return;
+   S.accountProfile=o;if(S.me)S.me.profile=o;
+   var work=[["","Not specified"],["retail_owner","Business owner"],["manager","Manager"],["sales","Sales"],["accounting","Accounting"],["other","Other"]];
+   panel.innerHTML='<form id="account-profile-form" class="settings-rows" novalidate><div class="settings-row"><div class="settings-row-copy"><label for="profile-full-name">Full name</label><small>Your name in SmartStock.</small></div><div class="settings-control"><input id="profile-full-name" maxlength="150" autocomplete="name" value="'+esc(o.full_name||"")+'"></div></div><div class="settings-row"><div class="settings-row-copy"><label for="profile-preferred-name">Preferred name</label><small>Name used in your dashboard greeting.</small></div><div class="settings-control"><input id="profile-preferred-name" maxlength="80" autocomplete="nickname" value="'+esc(o.preferred_name||"")+'"></div></div><div class="settings-row"><div class="settings-row-copy"><label for="profile-email">Email</label><small>Your sign-in address.</small></div><div class="settings-control"><input id="profile-email" type="email" value="'+esc(o.email||"")+'" readonly></div></div><div class="settings-row"><div class="settings-row-copy"><label for="profile-work-type">Work type</label></div><div class="settings-control"><select id="profile-work-type">'+work.map(function(x){return'<option value="'+esc(x[0])+'"'+(x[0]===(o.work_type||"")?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select></div></div><label class="settings-row" for="profile-greetings"><span class="settings-row-copy"><b>Personalized greetings</b><small>Show a greeting with your preferred name on the dashboard.</small></span><span class="settings-control"><input id="profile-greetings" type="checkbox"'+(o.personalized_greetings?" checked":"")+'></span></label><div class="settings-row"><div class="settings-row-copy"><b>Organization ID</b><small>Share this ID when contacting SmartStock support.</small></div><div class="settings-control"><input id="profile-organization" value="'+esc(S.org||"")+'" readonly aria-label="Organization ID"><button class="btn sm" type="button" id="profile-copy">Copy</button></div><span class="sr-only" id="profile-copy-status" role="status"></span></div><div class="err" id="profile-error" role="alert"></div><div class="settings-save"><button class="btn p" type="submit">Save profile</button><span class="ok" id="profile-message" role="status"></span></div></form>';
+   $("#profile-copy").onclick=async function(){var input=$("#profile-organization"),status=$("#profile-copy-status");try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(input.value);else{input.select();if(!document.execCommand("copy"))throw new Error("Copy is not available in this browser.")}status.textContent="Organization ID copied."}catch(x){status.textContent=x.message||"Could not copy the organization ID."}};
+   $("#account-profile-form").onsubmit=async function(e){e.preventDefault();var button=this.querySelector('[type="submit"]'),body={full_name:$("#profile-full-name").value.trim(),preferred_name:$("#profile-preferred-name").value.trim(),work_type:$("#profile-work-type").value,personalized_greetings:$("#profile-greetings").checked};button.disabled=true;$("#profile-error").textContent="";$("#profile-message").textContent="";
+    try{var updated=await api("/api/profile/",{method:"PATCH",body:body});S.accountProfile=updated;if(S.me)S.me.profile=updated;updateDashboardGreeting();$("#profile-message").textContent="Profile saved."}
+    catch(x){$("#profile-error").textContent=x.message}
+    finally{button.disabled=false}};
+  }).catch(function(x){var panel=$("#account-profile-panel");if(panel)panel.innerHTML='<div class="empty" role="alert">'+esc(x.message||"Could not load your profile.")+'</div>'});
+  if(canEditBusiness){
+   var F=[["name","Business name","text"],["business_type","Business type","text"],["email","Business email","email"],["phone","Phone","tel"],["country","Country","text"],["currency","Currency code","text"],["timezone","Time zone","text"],["tax_rate","Tax rate (%)","number"],["address","Address","text"]];
+   api("/api/orgs/"+S.org+"/settings/").then(function(o){var panel=$("#business-profile-panel");if(!panel)return;
+    panel.innerHTML='<form id="business-profile-form" class="settings-rows" novalidate>'+F.map(function(f){return'<div class="settings-row"><div class="settings-row-copy"><label for="st_'+f[0]+'">'+f[1]+'</label></div><div class="settings-control"><input id="st_'+f[0]+'" type="'+f[2]+'"'+(f[2]==="number"?' min="0" max="100" step="0.01" inputmode="decimal"':"")+' value="'+esc(o[f[0]])+'"></div></div>'}).join("")+'<div class="err" id="business-profile-error" role="alert"></div><div class="settings-save"><button class="btn p" type="submit">Save business details</button><span class="ok" id="business-profile-message" role="status"></span></div></form>';
+    $("#business-profile-form").onsubmit=async function(e){e.preventDefault();var button=this.querySelector('[type="submit"]'),body={};F.forEach(function(f){body[f[0]]=$("#st_"+f[0]).value});button.disabled=true;$("#business-profile-error").textContent="";$("#business-profile-message").textContent="";
+     try{await api("/api/orgs/"+S.org+"/settings/",{method:"PATCH",body:body});S.me=await api("/api/me/");S.accountProfile=S.me.profile||null;shell();$("#business-profile-message").textContent="Business details saved."}
+     catch(x){$("#business-profile-error").textContent=x.message}
+     finally{button.disabled=false}};
+   }).catch(function(x){var panel=$("#business-profile-panel");if(panel)panel.innerHTML='<div class="empty" role="alert">'+(x.status===403?"Only owners and administrators can change business details.":esc(x.message))+'</div>'})
+  }else $("#business-profile-panel").innerHTML='<p class="settings-section-description">Only owners and administrators can edit shared business details.</p>';
+  return
+ }
+ if(tab==="billing"){
+  content.innerHTML='<h3>Billing</h3><p class="settings-description">Review the available plan options for your workspace.</p><section class="settings-section"><h4>Plan overview</h4><div class="settings-row"><div class="settings-row-copy"><b>SmartStock plans</b><small>Payment and subscription status are not connected yet. Prices are proposed for launch.</small></div><div class="settings-control"><button class="btn p" type="button" id="billing-upgrade">View plans</button></div></div></section>';
+  $("#billing-upgrade").onclick=function(){navigateView("plans")};
+  return
+ }
+ if(tab==="wellbeing"){
+  content.innerHTML='<h3>Wellbeing</h3><p class="settings-description">Set gentle break reminders and choose when SmartStock should stay quiet.</p><div id="wellbeing-panel"><div class="empty">Loading wellbeing preferences…</div></div>';
+  api("/api/profile/").then(function(o){var panel=$("#wellbeing-panel");if(!panel)return;S.accountProfile=o;if(S.me)S.me.profile=o;
+   var days=[["mon","Mon"],["tue","Tue"],["wed","Wed"],["thu","Thu"],["fri","Fri"],["sat","Sat"],["sun","Sun"]],selected=Array.isArray(o.quiet_days)?o.quiet_days:[];
+   panel.innerHTML='<form id="wellbeing-form"><section class="settings-section"><h4>Break reminders</h4><p class="settings-section-description">Reminders count while SmartStock is visible and you have interacted within the last 5 minutes.</p><div class="settings-row"><div class="settings-row-copy"><label for="wellbeing-interval">Remind me every</label></div><div class="settings-control"><select id="wellbeing-interval">'+[[0,"Off"],[30,"30 minutes"],[45,"45 minutes"],[60,"60 minutes"],[90,"90 minutes"]].map(function(x){return'<option value="'+x[0]+'"'+(+o.break_reminder_minutes===x[0]?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select></div></div></section><section class="settings-section"><h4>Quiet hours</h4><p class="settings-section-description">These hours use local time on this device.</p><div class="settings-row"><div class="settings-row-copy"><label for="wellbeing-start">Start time</label></div><div class="settings-control"><input id="wellbeing-start" type="time" value="'+esc((o.quiet_hours_start||"").slice(0,5))+'"></div></div><div class="settings-row"><div class="settings-row-copy"><label for="wellbeing-end">End time</label></div><div class="settings-control"><input id="wellbeing-end" type="time" value="'+esc((o.quiet_hours_end||"").slice(0,5))+'"></div></div><div class="settings-row"><div class="settings-row-copy"><b>Quiet days</b></div><div class="settings-control"><div class="settings-days" role="group" aria-label="Quiet days">'+days.map(function(x){return'<button type="button" data-quiet-day="'+x[0]+'" aria-pressed="'+(selected.indexOf(x[0])>-1)+'">'+x[1]+'</button>'}).join("")+'</div></div></div></section><div class="err" id="wellbeing-error" role="alert"></div><div class="settings-save"><button class="btn p" type="submit">Save wellbeing settings</button><span class="ok" id="wellbeing-message" role="status"></span></div></form>';
+   panel.querySelectorAll("[data-quiet-day]").forEach(function(b){b.onclick=function(){b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"))}});
+   $("#wellbeing-form").onsubmit=async function(e){e.preventDefault();var button=this.querySelector('[type="submit"]'),body={break_reminder_minutes:Number($("#wellbeing-interval").value),quiet_hours_start:$("#wellbeing-start").value||null,quiet_hours_end:$("#wellbeing-end").value||null,quiet_days:Array.from(panel.querySelectorAll('[data-quiet-day][aria-pressed="true"]')).map(function(b){return b.dataset.quietDay})};button.disabled=true;$("#wellbeing-error").textContent="";$("#wellbeing-message").textContent="";
+    try{var updated=await api("/api/profile/",{method:"PATCH",body:body});S.accountProfile=updated;if(S.me)S.me.profile=updated;wellbeingTick(Date.now());$("#wellbeing-message").textContent="Wellbeing settings saved."}
+    catch(x){$("#wellbeing-error").textContent=x.message}
+    finally{button.disabled=false}};
+  }).catch(function(x){var panel=$("#wellbeing-panel");if(panel)panel.innerHTML='<div class="empty" role="alert">'+esc(x.message||"Could not load wellbeing settings.")+'</div>'});
   return
  }
  if(tab==="appearance"){
   var current=document.documentElement.dataset.theme||"system";
-  content.innerHTML='<h3>Appearance</h3><p class="settings-description">Choose how SmartStock looks on this device.</p><div class="settings-theme-options">'+[["light","Light"],["system","System"],["dark","Dark"]].map(function(x){return'<button type="button" data-settings-theme="'+x[0]+'" aria-pressed="'+(current===x[0])+'"><span>'+x[1]+'</span><span aria-hidden="true">'+(current===x[0]?"✓":"")+'</span></button>'}).join("")+'</div>';
-  d.querySelectorAll("[data-settings-theme]").forEach(function(b){b.onclick=function(){theme(b.dataset.settingsTheme);d.querySelectorAll("[data-settings-theme]").forEach(function(x){var selected=x===b;x.setAttribute("aria-pressed",String(selected));x.lastElementChild.textContent=selected?"✓":""});document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.t===b.dataset.settingsTheme))})}});
+  content.innerHTML='<h3>General</h3><p class="settings-description">Appearance preferences are saved on this device.</p><section class="settings-section"><div class="settings-row"><div class="settings-row-copy"><b>Theme</b><small>Choose the color theme for SmartStock.</small></div><div class="settings-control"><div class="settings-theme-options" role="group" aria-label="Theme">'+[["system","System"],["light","Light"],["dark","Dark"]].map(function(x){return'<button type="button" data-settings-theme="'+x[0]+'" aria-label="'+x[1]+' theme" title="'+x[1]+'" aria-pressed="'+(current===x[0])+'">'+x[1]+'</button>'}).join("")+'</div></div></div></section>';
+  d.querySelectorAll("[data-settings-theme]").forEach(function(b){b.onclick=function(){theme(b.dataset.settingsTheme);d.querySelectorAll("[data-settings-theme]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.t===b.dataset.settingsTheme))})}});
   return
  }
  var prefs=nprefs(),options=[["stock","Stock alerts","Low-stock and out-of-stock products"],["debts","Customer balances","When customers owe your business"],["payables","Supplier balances","When your business owes suppliers"]];
- content.innerHTML='<h3>Notifications</h3><p class="settings-description">Choose which alerts SmartStock shows. These preferences are saved on this device.</p>'+options.map(function(x){return'<label class="settings-pref"><input type="checkbox" data-settings-pref="'+x[0]+'"'+(prefs[x[0]]?" checked":"")+'><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></label>'}).join("")+'<div class="err" id="settings-message" role="status"></div>';
+ content.innerHTML='<h3>Notifications</h3><p class="settings-description">Choose which alerts SmartStock shows. These preferences are saved on this device.</p>'+options.map(function(x){return'<label class="settings-row" for="settings-pref-'+x[0]+'"><span class="settings-row-copy"><b>'+x[1]+'</b><small>'+x[2]+'</small></span><span class="settings-control"><input id="settings-pref-'+x[0]+'" type="checkbox" data-settings-pref="'+x[0]+'"'+(prefs[x[0]]?" checked":"")+'></span></label>'}).join("")+'<div class="err" id="settings-message" role="status"></div>';
  d.querySelectorAll("[data-settings-pref]").forEach(function(b){b.onchange=function(){var updated=nprefs();updated[b.dataset.settingsPref]=b.checked;try{localStorage.setItem("ss-notif",JSON.stringify(updated))}catch(e){$("#settings-message").textContent="Could not save notification preferences on this device."}}})
 }
+var WELLBEING={activeMs:0,lastTick:Date.now(),lastActivity:Date.now(),snoozeUntil:0,visible:false};
+function isInQuietHours(profile,date){
+var start=String(profile.quiet_hours_start||"").slice(0,5),end=String(profile.quiet_hours_end||"").slice(0,5),days=Array.isArray(profile.quiet_days)?profile.quiet_days:[];
+if(!start||!end||start===end||!days.length)return false;
+var startParts=start.split(":"),endParts=end.split(":"),startMinute=+startParts[0]*60+(+startParts[1]||0),endMinute=+endParts[0]*60+(+endParts[1]||0),minute=date.getHours()*60+date.getMinutes(),keys=["sun","mon","tue","wed","thu","fri","sat"],today=keys[date.getDay()],previous=keys[(date.getDay()+6)%7];
+if(startMinute<endMinute)return days.indexOf(today)>-1&&minute>=startMinute&&minute<endMinute;
+return(days.indexOf(today)>-1&&minute>=startMinute)||(days.indexOf(previous)>-1&&minute<endMinute)
+}
+function hideWellbeingReminder(snoozeMinutes){
+var reminder=$("#wellbeingReminder");if(reminder){reminder.hidden=true;reminder.replaceChildren()}
+WELLBEING.visible=false;WELLBEING.activeMs=0;WELLBEING.snoozeUntil=snoozeMinutes?Date.now()+snoozeMinutes*60000:0
+}
+function showWellbeingReminder(){
+var reminder=$("#wellbeingReminder");if(!reminder)return;
+reminder.innerHTML='<div><strong>Time for a short break?</strong><span>You have been active in SmartStock for a while.</span></div><div class="wellbeing-actions"><button class="btn" type="button" data-wellbeing-snooze>Snooze 15 min</button><button class="btn p" type="button" data-wellbeing-done>Done</button></div>';
+reminder.hidden=false;WELLBEING.visible=true;WELLBEING.activeMs=0;
+reminder.querySelector("[data-wellbeing-snooze]").onclick=function(){hideWellbeingReminder(15)};
+reminder.querySelector("[data-wellbeing-done]").onclick=function(){hideWellbeingReminder(0)}
+}
+function wellbeingTick(now){
+now=Number.isFinite(now)?now:Date.now();
+var elapsed=Math.max(0,Math.min(now-WELLBEING.lastTick,60000));WELLBEING.lastTick=now;
+var profile=S.accountProfile||{},interval=Number(profile.break_reminder_minutes)||0,quiet=isInQuietHours(profile,new Date(now));
+if(quiet){if(WELLBEING.visible)hideWellbeingReminder(0);WELLBEING.activeMs=0;return}
+if(!S.me||!S.org||!interval){if(!S.me||!interval)WELLBEING.activeMs=0;return}
+if(WELLBEING.visible||S.overlay||document.querySelector("dialog[open]")||now<WELLBEING.snoozeUntil||document.visibilityState!=="visible"||now-WELLBEING.lastActivity>5*60000)return;
+WELLBEING.activeMs+=elapsed;
+if(WELLBEING.activeMs>=interval*60000)showWellbeingReminder()
+}
+["pointerdown","keydown","touchstart"].forEach(function(eventName){document.addEventListener(eventName,function(){WELLBEING.lastActivity=Date.now()},{passive:true})});
+document.addEventListener("visibilitychange",function(){WELLBEING.lastTick=Date.now()});
 function catName(id){var c=(S.categories||[]).filter(function(x){return x.id===id})[0];return c?c.name:"—"}
 function canCats(){return can("categories.create")}
 function catsDialog(msg){var d=$("#dg"),L=(S.categories||[]).filter(function(c){return!c.archived}),base="/api/orgs/"+S.org+"/categories/";
@@ -625,8 +730,10 @@ function plansView(){
  $("#plan-monthly").onclick=function(){S.planBilling="monthly";plansView()};
  $("#plan-annual").onclick=function(){S.planBilling="annual";plansView()}
 }
+function greetingText(){var p=S.accountProfile||{},name=p.preferred_name||p.full_name||"";name=String(name).trim().split(/\s+/)[0];if(!p.personalized_greetings||!name)return"";var h=new Date().getHours();return(h<12?"Good morning":h<18?"Good afternoon":"Good evening")+", "+name}
+function updateDashboardGreeting(){var e=$("#dashboard-greeting");if(e){var text=greetingText();e.textContent=text;e.hidden=!text}}
 function dash(){var P=S.products.filter(function(p){return!p.archived}),low=P.filter(function(p){return+p.quantity>0&&+p.quantity<=+p.min_level}),out=P.filter(function(p){return+p.quantity<=0}),val=P.reduce(function(a,p){return a+p.quantity*p.avg_cost},0),L=out.concat(low),base="/api/orgs/"+S.org+"/reports/";S.months=S.months||12;
- $("#pg").innerHTML='<div class="ch"><h1>Dashboard</h1><select id="rg" aria-label="Date range" style="width:auto"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="365">Last 12 months</option></select></div>'+
+ $("#pg").innerHTML='<div class="ch"><div><h1>Dashboard</h1>'+(greetingText()?'<p class="dashboard-greeting" id="dashboard-greeting">'+esc(greetingText())+'</p>':'<p id="dashboard-greeting" hidden></p>')+'</div><select id="rg" aria-label="Date range" style="width:auto"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="365">Last 12 months</option></select></div>'+
  askCard()+'<div class="kg">'+kc("coin","Revenue","…","k1")+kc("trend","Gross profit","…","k2")+kc("trend","Net profit","…","k3")+kc("coin","Inventory value",money(val))+kc("box","Active products",P.length)+kc("alert","Low stock",low.length)+kc("x","Out of stock",out.length)+'</div>'+
  '<div class="cg"><div class="card"><div class="ch"><h2>Monthly revenue<small>Past '+S.months+' months</small></h2><div class="pill" role="group" aria-label="Period">'+[12,6,3].map(function(n){return'<button data-mo="'+n+'" aria-pressed="'+(S.months===n)+'">'+n+'M</button>'}).join("")+'</div></div><div id="rc"><div class="empty">Loading…</div></div></div>'+
  '<div class="card"><div class="ch"><h2>Inventory trend<small>Units in stock</small></h2></div><div id="ic"><div class="empty">Loading…</div></div></div></div>'+
@@ -764,6 +871,7 @@ function move(id,kind){var r=kind==="receipt";form(r?"Receive stock":"Remove sto
  function(v){return api("/api/orgs/"+S.org+"/products/"+id+"/movements/",{method:"POST",body:r?{kind:"receipt",quantity:v("m1"),unit_cost:v("m2"),reference:v("m3"),payment:v("m4"),supplier:v("m4")==="credit"?+v("m5"):undefined}:{kind:v("m2"),quantity:v("m1"),reason:v("m2")}})});if(r)$("#m4").onchange=function(){$("#m5w").style.display=this.value==="credit"?"block":"none"}}
 window.addEventListener("online",function(){S.offline=false;syncQueue()});window.addEventListener("offline",function(){S.offline=true;renderBar()});
 setInterval(function(){if(S.org&&!S.syncing)kvGet(qk()).then(function(q){if(q&&q.some(function(x){return!x.error}))syncQueue()})},30000);
+setInterval(function(){wellbeingTick(Date.now())},15000);
 async function start(){
  loadingScreen("Starting SmartStock");
  try{

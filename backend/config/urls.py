@@ -3,6 +3,7 @@ from django.urls import include, path, re_path
 from rest_framework.routers import DefaultRouter
 from inventory.views import CategoryViewSet, ProductViewSet, StockMovementViewSet
 from organisations import google, invitations, settings_view, team, views as ov
+from organisations.profile_settings import account_profile_view
 from sales.views import SaleViewSet
 from accounting.views import ReportViewSet
 from assistant import views as assistant_views
@@ -38,6 +39,7 @@ urlpatterns = [
     path("api/password-reset/confirm/", ov.password_reset_confirm),
     path("api/logout/", ov.logout_view),
     path("api/me/", ov.me),
+    path("api/profile/", account_profile_view),
     path("api/orgs/<int:org_id>/join/", ov.request_join),
     path("api/orgs/<int:org_id>/join-requests/", team.pending_requests),
     path("api/orgs/<int:org_id>/assistant/", assistant_views.ask),

@@ -16,6 +16,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from common.throttles import AuthThrottle
 from .invitations import send_verification
+from .profile_settings import account_profile_data
 from .models import AuditLog, JoinRequest, Membership, Organisation, UserProfile
 from .rules import ROLE_PERMS, can_assign, effective_perms
 
@@ -109,7 +110,9 @@ def me(request):
     if not request.user.is_authenticated:
         return Response({"detail": "Not signed in."}, status=401)
     ms = Membership.objects.filter(user=request.user, status="active").select_related("organisation")
-    return Response({"email": request.user.email, "email_verified": UserProfile.objects.filter(user=request.user, email_verified=True).exists(),
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    return Response({"email": request.user.email, "email_verified": profile.email_verified,
+        "profile": account_profile_data(profile),
         "organisations": [{"id": m.organisation_id, "name": m.organisation.name, "role": m.role, "tax_rate": str(m.organisation.tax_rate), "currency": m.organisation.currency, "perms": effective_perms(m.role, m.extra_perms)} for m in ms]})
 
 

@@ -24,12 +24,14 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: backend/requirements/*.txt
-      - run: pip install -r requirements/base.txt
+      - run: pip install -r requirements/dev.txt
       - run: python tools/static_check.py
       - name: .env.example loads in bash
         run: bash -c 'set -euo pipefail; set -a; . ./.env.example'
       - run: python manage.py check
       - run: python -m unittest tests.test_ledger tests.test_sales_calc tests.test_rules tests.test_series tests.test_csvexport tests.test_settings tests.test_assistant tests.test_tokens tests.test_permissions tests.test_pdf tests.test_google
+      - run: python manage.py makemigrations --check --dry-run --settings=config.settings.test
+      - run: python -m pytest --ds=config.settings.test
 
   frontend:
     runs-on: ubuntu-latest

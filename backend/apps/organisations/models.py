@@ -47,6 +47,17 @@ class AuditLog(models.Model):
 class UserProfile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profile")
     email_verified = models.BooleanField(default=False)
+    full_name = models.CharField(max_length=150, blank=True)
+    preferred_name = models.CharField(max_length=80, blank=True)
+    work_type = models.CharField(max_length=32, blank=True)
+    personalized_greetings = models.BooleanField(default=True)
+    break_reminder_minutes = models.PositiveSmallIntegerField(
+        choices=((0, "Off"), (30, "30 minutes"), (45, "45 minutes"), (60, "60 minutes"), (90, "90 minutes")),
+        default=0,
+    )
+    quiet_hours_start = models.TimeField(null=True, blank=True)
+    quiet_hours_end = models.TimeField(null=True, blank=True)
+    quiet_days = models.JSONField(default=list, blank=True)
 
 class Invitation(models.Model):
     """An invitation to join an organisation. The emailed link carries a signed token; this row is what makes it single-use and revocable."""
