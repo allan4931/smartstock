@@ -92,6 +92,7 @@ EMAIL_PORT = int(env("EMAIL_PORT", "587"))
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = env("EMAIL_USE_TLS", "1") == "1"
+EMAIL_TIMEOUT = int(env("EMAIL_TIMEOUT", "10"))
 PASSWORD_RESET_TIMEOUT = 3600  # reset links last one hour
 GOOGLE_CLIENT_ID = env("GOOGLE_CLIENT_ID", "")  # optional: without it the Google button shows "not set up"
 ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", "")  # optional: without it the assistant reports "not set up" and nothing else is affected
