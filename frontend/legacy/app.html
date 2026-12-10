@@ -240,7 +240,7 @@ dialog.settings-window{width:min(980px,calc(100vw - 24px));height:min(760px,calc
 <script>
 var $=function(s){return document.querySelector(s)},S={tab:"sales",range:"30",cart:{},me:null,org:null,products:[],view:"dash",q:"",login:true,overlay:null,settingsTab:"profile",helpMessages:[],planBilling:"monthly"};
 var API_BASE_URL=($("#smartstock-api-url")&&$("#smartstock-api-url").content||"").trim();
-if(API_BASE_URL==="%VITE_API_URL%")API_BASE_URL="";
+if(!/^https?:\/\//i.test(API_BASE_URL))API_BASE_URL="";
 API_BASE_URL=API_BASE_URL.replace(/\/+$/,"");
 function apiUrl(path){
  var value=String(path||"");
