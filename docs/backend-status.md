@@ -2,6 +2,8 @@
 
 # SmartStock backend (in progress)
 
+> Historical implementation notes: statements below saying features or builds were "never run" describe the state when those notes were written. Current deployment details are in `README.md` and `docs/deployment.md`; CI is the source of truth for current automated checks.
+
 ## Verified
 - `python -m unittest tests.test_ledger`: 21 passing tests (`python -m unittest tests.test_ledger tests.test_sales_calc tests.test_rules`) for sale totals, tax, discount and rounding, the double-entry logic (balanced entries, COGS-based profit, reversals, credit purchases) and weighted-average costing. These need no Django.
 

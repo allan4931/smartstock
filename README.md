@@ -9,12 +9,12 @@ Inventory, sales, transactions and accounting for small businesses. Monorepo.
 | `docs/` | Architecture, deployment, backend feature status | |
 | `.github/workflows/` | CI and deployment | GitHub Actions |
 
-| Branch | Environment | API |
+| Source branch | Environment | API |
 |---|---|---|
-| `main` | production | https://api.mysmartstock.online |
-| `develop` | sandbox | https://sandbox-api.mysmartstock.online |
+| `main` | production and sandbox | https://api.mysmartstock.online / https://sandbox-api.mysmartstock.online |
+| `develop` (optional) | sandbox | https://sandbox-api.mysmartstock.online |
 
 **New here? Read `docs/HANDOVER.md` first.**
 
 All application data is stored in PostgreSQL on Supabase (one project per environment). Start with `docs/deployment.md`.
-Honest status: see `docs/backend-status.md`. The backend has never been run against a real database, and the frontend starter has not been built with npm yet.
+The production frontend and API are deployed on the custom domains above. Builds and CI are verified; sign-in and business workflows should still be tested with an authorized account before relying on live business data. See `docs/backend-status.md` for feature details.

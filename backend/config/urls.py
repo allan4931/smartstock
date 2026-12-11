@@ -57,6 +57,7 @@ urlpatterns = [
 from django.conf import settings as _settings
 if _settings.DEBUG:  # local development only
     from django.http import FileResponse
+    from django.views.static import serve as serve_static
 
     def dev_landing(request):
         return FileResponse(open(_settings.BASE_DIR.parent / "frontend" / "legacy" / "landing-v2.html", "rb"), content_type="text/html")
@@ -67,6 +68,11 @@ if _settings.DEBUG:  # local development only
     urlpatterns += [
         path("", dev_landing),
         path("app/", dev_app),
+        path(
+            "landing-assets/<path:path>",
+            serve_static,
+            {"document_root": _settings.BASE_DIR.parent / "frontend" / "legacy" / "landing-assets"},
+        ),
         re_path(
             r"^(?:dashboard|sell|products|stock|team|plans|help|"
             r"money(?:/(?:sales|expenses|customers|suppliers|transactions|reports|journals))?|"

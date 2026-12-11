@@ -6,6 +6,9 @@ on:
       environment:
         required: true
         type: string
+      source_branch:
+        required: true
+        type: string
 
 jobs:
   deploy:
@@ -19,10 +22,26 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
           TARGET: ${{ inputs.environment }}
+          SOURCE_BRANCH: ${{ inputs.source_branch }}
         run: |
+          case "$TARGET:$SOURCE_BRANCH" in
+            production:main|sandbox:main|sandbox:develop) ;;
+            *)
+              echo "::error::Unsupported deployment target or source branch." >&2
+              exit 1
+              ;;
+          esac
+          if [[ -z "$SSH_KEY" || -z "$KNOWN_HOSTS" || -z "$VPS_HOST" || -z "$VPS_USER" ]]; then
+            echo "::error::Missing deployment secrets in the GitHub '$TARGET' environment (VPS_SSH_KEY, VPS_KNOWN_HOSTS, VPS_HOST, VPS_USER)." >&2
+            exit 1
+          fi
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          APP="/var/www/smartstock/$TARGET/app"
           ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=yes "$VPS_USER@$VPS_HOST" \
-            "bash /var/www/smartstock/$TARGET/app/infrastructure/scripts/deploy.sh $TARGET"
+            "git -C '$APP' fetch --prune origin 'refs/heads/$SOURCE_BRANCH:refs/remotes/origin/$SOURCE_BRANCH' && \
+             git -C '$APP' checkout -B '$SOURCE_BRANCH' 'origin/$SOURCE_BRANCH' && \
+             git -C '$APP' reset --hard 'origin/$SOURCE_BRANCH' && \
+             bash '$APP/infrastructure/scripts/deploy.sh' '$TARGET' '$SOURCE_BRANCH'"

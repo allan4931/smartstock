@@ -11,11 +11,11 @@ Create two projects (production, sandbox). Copy each project's **Session pooler*
 3. Certificates: `certbot certonly --nginx -d api.mysmartstock.online` and the same for `sandbox-api.mysmartstock.online`.
 4. Enable the sites: `ln -s /etc/nginx/sites-available/<domain>.conf /etc/nginx/sites-enabled/ && nginx -t && systemctl reload nginx`.
 5. Generate migrations once on your machine (`backend/README.md`), commit them, then deploy.
-6. As `smartstock`: `bash /var/www/smartstock/sandbox/app/infrastructure/scripts/deploy.sh sandbox`, then `production`; `systemctl start` is done by the script's restart.
+6. As `smartstock`: deploy the sandbox with `bash /var/www/smartstock/sandbox/app/infrastructure/scripts/deploy.sh sandbox main` (or `develop`), then deploy production with `bash /var/www/smartstock/production/app/infrastructure/scripts/deploy.sh production main`; `systemctl start` is done by the script's restart.
 Layout per environment: `/var/www/smartstock/<env>/{app,venv,static,.env}`.
 
 ## 4. GitHub
-Create environments `production` and `sandbox` with secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS` (output of `ssh-keyscan <host>`). Protect `main` and `develop` and require the CI check. Pushes to `develop` deploy sandbox; pushes to `main` deploy production.
+Create GitHub environments `production` and `sandbox` with secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS` (output of `ssh-keyscan <host>`). Protect `main` and `develop` and require the CI check. Pushes to `main` deploy production and the same source revision to sandbox; pushes to `develop` deploy sandbox from `develop`. The sandbox workflow can also be run manually with either source branch.
 
 ## 5. Vercel
 Import the repo, root directory `frontend`, production branch `main`. The build serves the landing page at `/` and the app for app routes; it requires `VITE_API_URL` to be set to an HTTPS API origin.

@@ -1,5 +1,5 @@
 # Run: serve this folder (python -m http.server 8765), then python check_responsive.py. Mocked API; checks 7 widths x every screen.
-import re, subprocess, sys, tempfile
+import os, re, subprocess, sys, tempfile
 _js = re.findall(r"<script>(.*?)</script>", open("app.html", encoding="utf-8").read(), re.S)[-1]
 with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as _f:
     _f.write(_js)
@@ -36,8 +36,10 @@ def handler(route):
     else: body={}
     route.fulfill(status=200,content_type="application/json",body=json.dumps(body))
 bad=[];errs=[]
+def small_targets(page, selectors):
+    return page.evaluate("""s=>[...document.querySelectorAll(s)].filter(e=>e.offsetParent&&!e.disabled&&e.getBoundingClientRect().height<36&&!(e.type==='checkbox'&&(e.closest('label')||e.parentElement).getBoundingClientRect().height>=40)).map(e=>({tag:e.tagName.toLowerCase(),id:e.id,cls:typeof e.className==='string'?e.className:'',label:(e.getAttribute('aria-label')||e.innerText||e.name||e.type||'').trim().replace(/\\s+/g,' ').slice(0,35),height:Math.round(e.getBoundingClientRect().height)}))""", selectors)
 with sync_playwright() as p:
-    b=p.chromium.launch()
+    b=p.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"))
     for w,h in [(320,568),(375,667),(414,896),(768,1024),(1024,768),(1440,900),(1920,1080)]:
         for authed in (True,False):
             pg=b.new_page(viewport={"width":w,"height":h}); pg.on("pageerror",lambda e:errs.append(str(e)))
@@ -48,20 +50,21 @@ with sync_playwright() as p:
             if not authed:
                 for mode in (True,False):
                     pg.evaluate("S.login=%s;authView()"%("true" if mode else "false")); pg.wait_for_timeout(100)
-                    sw=pg.evaluate("document.documentElement.scrollWidth"); small=pg.evaluate("[...document.querySelectorAll('button,input,select')].filter(e=>e.offsetParent&&!e.disabled&&e.getBoundingClientRect().height<36&&!(e.type==='checkbox'&&e.parentElement.getBoundingClientRect().height>=40)).length")
-                    if sw>w or small: bad.append((w,"auth",mode,sw,small))
+                    sw=pg.evaluate("document.documentElement.scrollWidth"); small=small_targets(pg,"button,input,select")
+                    if sw>w or small: bad.append((w,"auth",mode,sw,small if w<=414 else len(small)))
                     if w in (375,1440) and not mode: pg.screenshot(path="/tmp/a%d.png"%w)
                 for rm in ('forgot','reset'):
                     pg.evaluate("S.reset='a.b';recoverView(%r)"%rm); pg.wait_for_timeout(100)
-                    sw=pg.evaluate("document.documentElement.scrollWidth"); small=pg.evaluate("[...document.querySelectorAll('button,input,select')].filter(e=>e.offsetParent&&!e.disabled&&e.getBoundingClientRect().height<36&&!(e.type==='checkbox'&&e.parentElement.getBoundingClientRect().height>=40)).length")
-                    if sw>w or small: bad.append((w,'recover',rm,sw,small))
+                    sw=pg.evaluate("document.documentElement.scrollWidth"); small=small_targets(pg,"button,input,select")
+                    if sw>w or small: bad.append((w,'recover',rm,sw,small if w<=414 else len(small)))
             for v in views:
                 if authed: pg.evaluate("S.cart={2:1,3:2};S.tab=%r;S.view=%r;shell()"%((v.split(":")[1] if ":" in v else "sales"),v.split(":")[0])); pg.wait_for_timeout(100)
                 sw=pg.evaluate("document.documentElement.scrollWidth")
                 if authed and w<=1023 and pg.evaluate("(t=>t&&t.scrollWidth>t.clientWidth+1)(document.querySelector('.tabs'))"): bad.append((w,'tab label clipped',v))
-                small=pg.evaluate("[...document.querySelectorAll('button,input,select,a')].filter(e=>e.offsetParent&&e.getBoundingClientRect().height<36&&!(e.type==='checkbox'&&e.parentElement.getBoundingClientRect().height>=40)).length")
-                if sw>w or small: bad.append((w,authed,v,sw,small))
+                small=small_targets(pg,"button,input,select,a")
+                if sw>w or small: bad.append((w,authed,v,sw,small if w<=414 else len(small)))
             if authed:
+                pg.evaluate("if(document.querySelector('#settingsDialog').open)document.querySelector('#settingsDialog').close()")
                 pg.evaluate("S.cart={2:1,3:2};S.view='pos';shell()"); pg.wait_for_timeout(100)
                 if w in (375,1440): pg.screenshot(path="/tmp/p%d.png"%w)
                 pg.click("#cs"); pg.wait_for_timeout(400)
@@ -71,3 +74,5 @@ with sync_playwright() as p:
             pg.close()
     b.close()
 print("overflow/small-target issues:",bad); print("js errors:",errs)
+if bad or errs:
+    sys.exit(1)

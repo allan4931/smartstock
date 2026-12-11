@@ -1,8 +1,6 @@
 # SmartStock: handover and first run
 
-**Read this first.** Everything here was checked with unit tests, a static checker, and browser tests against a *simulated* API.
-The Django backend has **never been run against a real database** (no Django or network was available where it was written).
-Expect a few errors on the first real run. They will be small and quick to fix; send them to whoever is continuing the work.
+**Read this first.** Production is deployed at `https://www.mysmartstock.online` with its API at `https://api.mysmartstock.online`. The production page and public API configuration endpoint respond, but this does not verify authenticated business workflows. Run checks with the test settings or a separate sandbox database; never point automated tests at production data.
 
 ## 1. Run it locally (about 15 minutes)
 
@@ -79,4 +77,4 @@ Detailed per-feature status and test counts: `docs/backend-status.md`.
 
 Not built: branches and stock transfers; partial refunds and invoices; closing financial periods and bank reconciliation; subscriptions and payments;
 custom named roles; a setup wizard after registration; tax rules per country (one rate per business); product images and camera barcode scanning;
-opening the app cold with no connection (needs a service worker); real business photos on the landing page (placeholders).
+opening the app cold with no connection (needs a service worker). Landing-page reviews are illustrative disclosures, not verified customer endorsements.

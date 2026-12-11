@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
-# Deploys one environment. Run as the smartstock user: deploy.sh production|sandbox
+# Deploys one environment. Run as the smartstock user: deploy.sh production|sandbox [source-branch]
 # The logic is wrapped in a function and called at the end so that updating this file mid-run is safe.
 set -euo pipefail
 
 main() {
-  local env_name="${1:-}" branch
+  local env_name="${1:-}" branch default_branch
   case "$env_name" in
-    production) branch=main ;;
-    sandbox) branch=develop ;;
+    production) default_branch=main ;;
+    sandbox) default_branch=develop ;;
     *) echo "usage: deploy.sh production|sandbox" >&2; return 2 ;;
+  esac
+  branch="${2:-$default_branch}"
+  case "$env_name:$branch" in
+    production:main|sandbox:main|sandbox:develop) ;;
+    *) echo "unsupported deployment source branch for $env_name: $branch" >&2; return 2 ;;
   esac
   local root="/var/www/smartstock/$env_name" app="/var/www/smartstock/$env_name/app"
   [ -f "$root/.env" ] || { echo "Missing $root/.env" >&2; return 1; }

@@ -2,7 +2,15 @@ name: Deploy sandbox
 
 on:
   push:
-    branches: [develop]
+    branches: [main, develop]
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: Source branch to deploy to the sandbox
+        required: true
+        default: main
+        type: choice
+        options: [main, develop]
 
 concurrency: deploy-sandbox
 
@@ -11,4 +19,5 @@ jobs:
     uses: ./.github/workflows/_deploy.yml
     with:
       environment: sandbox
+      source_branch: ${{ github.event_name == 'workflow_dispatch' && inputs.source_branch || github.ref_name }}
     secrets: inherit
