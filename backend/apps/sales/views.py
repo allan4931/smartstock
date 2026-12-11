@@ -1,11 +1,12 @@
 from django.db import IntegrityError
+from django.db.models import Prefetch
 from rest_framework import mixins, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from common.tenancy import OrgScopedMixin
 from organisations.models import Organisation
 from sales.calc import q
-from .models import Sale
+from .models import Sale, SaleItem
 from .services import SaleError, complete_sale, refund_sale
 
 class SaleViewSet(OrgScopedMixin, mixins.ListModelMixin, viewsets.GenericViewSet):
@@ -13,8 +14,31 @@ class SaleViewSet(OrgScopedMixin, mixins.ListModelMixin, viewsets.GenericViewSet
     queryset = Sale.objects.all()
 
     def list(self, request, org_id=None):
-        rows = self.get_queryset().order_by("-id")[:100].values("id", "number", "total", "payment_method", "status", "created_at")
-        return Response(list(rows))
+        items = SaleItem.objects.select_related("product__category")
+        sales = self.get_queryset().select_related("customer").prefetch_related(
+            Prefetch("items", queryset=items)
+        ).order_by("-id")[:100]
+        rows = []
+        for sale in sales:
+            sale_items = list(sale.items.all())
+            categories = sorted({
+                item.product.category.name
+                for item in sale_items
+                if item.product.category_id
+            })
+            rows.append({
+                "id": sale.id,
+                "number": sale.number,
+                "total": sale.total,
+                "payment_method": sale.payment_method,
+                "status": sale.status,
+                "created_at": sale.created_at,
+                "customer": sale.customer.name if sale.customer else "",
+                "categories": categories,
+                "items_count": len(sale_items),
+                "item_names": [item.product.name for item in sale_items],
+            })
+        return Response(rows)
 
     def create(self, request, org_id=None):
         discount = request.data.get("discount_pct") or 0

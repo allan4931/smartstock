@@ -1,5 +1,5 @@
 # Run: serve this folder (python -m http.server 8765), then python check_flows.py. Mocked API; checks main user flows.
-import re, subprocess, sys, tempfile
+import os, re, subprocess, sys, tempfile
 _js = re.findall(r"<script>(.*?)</script>", open("app.html", encoding="utf-8").read(), re.S)[-1]
 with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as _f:
     _f.write(_js)
@@ -13,7 +13,7 @@ P = [{"id": 1, "name": "Widget", "sku": "W", "barcode": "", "unit": "unit", "sel
 calls, fails, gets = [], [], []
 PERMS = {"cashier": ["sales.view", "sales.create", "products.view"], "cashier+refund": ["sales.view", "sales.create", "products.view", "sales.refund"],
          "manager": ["sales.view", "sales.create", "sales.discount", "sales.credit", "sales.refund", "products.view", "products.edit", "stock.view", "stock.create", "categories.create", "reports.view"]}
-net = {"mode": "ok", "verified": True}
+net = {"mode": "ok", "verified": True, "resend_error": False}
 CFG = {"google_client_id": "", "csrf_cookie_name": "csrftoken"}
 PROFILE = {"full_name": "Ann Owner", "preferred_name": "Ann", "work_type": "retail_owner", "personalized_greetings": True,
            "break_reminder_minutes": 0, "quiet_hours_start": None, "quiet_hours_end": None, "quiet_days": []}
@@ -44,11 +44,16 @@ def mk(role):
         elif u.endswith("/invitations/") and m == "GET": b = [{"id": 3, "email": "pending@x.com", "role": "cashier", "created_at": "2026-12-05T10:00:00Z"}]
         elif u.endswith("/invitations/") and m == "POST": b = {"id": 4}
         elif u.endswith("/invitations/accept/"): b = {"organisation_id": 1, "organisation": "O"}
-        elif u.endswith("/verify-email/resend/"): b = {"detail": "Verification email sent."}
+        elif u.endswith("/verify-email/resend/"):
+            if net["resend_error"]: return r.fulfill(status=429, content_type="application/json", body=json.dumps({"detail": "Please wait before requesting another verification email."}))
+            b = {"detail": "Verification email sent."}
         elif u.endswith("/journals/accounts/"): b = [{"account": "1000", "name": "Cash"}, {"account": "3000", "name": "Owner's capital"}]
         elif u.endswith("/journals/") and m == "GET": b = [{"id": 1, "kind": "sale", "reference": "S1", "memo": "", "created_at": "2026-12-05T10:00:00Z", "lines": [{"account": "1000", "name": "Cash", "debit": "10.00", "credit": "0"}, {"account": "4000", "name": "Sales revenue", "debit": "0", "credit": "10.00"}]}]
         elif "/reports/trial_balance/" in u: b = {"rows": [{"account": "1000", "name": "Cash", "debit": "10.00", "credit": "0"}, {"account": "4000", "name": "Sales revenue", "debit": "0", "credit": "10.00"}], "debit": "10.00", "credit": "10.00"}
         elif "/reports/statements/" in u: b = {"from": u.split("from=")[1].split("&")[0], "to": u.split("to=")[1], "profit_and_loss": {"revenue": "100.00", "cogs": "60.00", "gross_profit": "40.00", "expenses": "15.00", "net_profit": "25.00"}, "balance_sheet": {"assets": "165.00", "liabilities": "10.00", "equity": "155.00"}, "cash_flow": {"opening": "50.00", "by_kind": {"sale": "100.00", "expense": "-15.00"}, "net_change": "85.00", "closing": "135.00"}}
+        elif "/reports/monthly/" in u: b = [{"month": "2026-07-01", "revenue": "100.00"}, {"month": "2026-08-01", "revenue": "80.00"}, {"month": "2026-09-01", "revenue": "120.00"}]
+        elif "/reports/inventory/" in u: b = [{"month": "2026-07-01", "units": "10"}, {"month": "2026-08-01", "units": "12"}, {"month": "2026-09-01", "units": "11"}]
+        elif "/reports/?" in u: b = {"revenue": "100.00", "gross_profit": "40.00", "net_profit": "25.00"}
         elif u.endswith("/settings/") and m == "GET": b = {"name": "O", "business_type": "", "email": "", "phone": "", "country": "", "address": "", "currency": "USD", "timezone": "UTC", "tax_rate": "0.00"}
         elif u.endswith("/join-requests/") and m == "GET": b = [{"id": 7, "email": "new@x.com", "created_at": "2026-12-05T10:00:00Z"}]
         elif u.endswith("/audit/"):
@@ -58,7 +63,7 @@ def mk(role):
         elif u.endswith("/members/") and m == "GET": b = [{"id": 1, "email": "o@x.com", "role": "owner", "status": "active", "extra_perms": [], "you": True}, {"id": 2, "email": "c@x.com", "role": "cashier", "status": "active", "extra_perms": [], "you": False}]
         elif u.endswith("/sales/5/") and m == "GET": b = {"id": 5, "number": "S1", "created_at": "2026-12-05T10:00:00Z", "status": "completed", "payment_method": "credit", "subtotal": "10.00", "discount": "0.00", "tax": "0.00", "total": "10.00", "customer": "Ann", "served_by": "cashier1", "business": {"name": "Downtown Store", "address": "12 Long Street", "phone": "", "currency": "USD"}, "items": [{"name": "Gadget", "quantity": "1", "unit_price": "10.00", "line_total": "10.00"}]}
         elif u.endswith("/categories/") and m == "GET": b = [{"id": 3, "name": "Drinks", "archived": False}]
-        elif u.endswith("/sales/") and m == "GET": b = [{"id": 8, "number": "S8", "total": "10.00", "payment_method": "cash", "status": "completed", "created_at": "2026-12-05T10:00:00Z"}]
+        elif u.endswith("/sales/") and m == "GET": b = [{"id": 8, "number": "S8", "total": "10.00", "payment_method": "cash", "status": "completed", "created_at": "2026-12-05T10:00:00Z", "customer": "Ann", "categories": ["Drinks"], "items_count": 1, "item_names": ["Gadget"]}]
         elif "/stock-movements/" in u and m == "GET": b = [{"id": 1, "created_at": "2026-12-05T10:00:00Z", "product": "Gadget", "product_id": 2, "kind": "receipt", "quantity": "10.000", "previous_balance": "2.000", "new_balance": "12.000", "reference": "PO-1", "reason": "", "user": "amina"}]
         elif u.endswith("/sales/") and m == "POST": b = {"id": 5, "number": "S1", "subtotal": "10.00", "discount": "0.00", "tax": "0.00", "total": "10.00"}
         elif "/products/" in u and m == "GET": b = P
@@ -72,7 +77,7 @@ def page(b, role="owner", w=375, qs=""):
 def go(pg, view, tab=None):
     pg.evaluate("navigateView(%r,%s)" % (view, json.dumps(tab) if tab else "null")); pg.wait_for_timeout(250)
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(executable_path=os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"))
     landing = b.new_page(viewport={"width": 1440, "height": 900})
     landing.goto("http://localhost:8765/landing-v2.html")
     messages = ["Run your business smarter, with clear numbers and the tools you need to make confident decisions.", "Every sale recorded. Every item counted, with a reliable history of what happened and when.", "Know exactly what is on your shelves, where it is, and when it needs replenishing.", "See your real profit, not just your sales, with costs and expenses included.", "Low stock? Get an early heads-up from SmartStock, so you can restock before you run out.", "No internet? Keep selling. Your sales are saved and sync automatically when you reconnect.", "Stock, sales, customers and accounts together in one clear, connected workspace.", "Give every team member exactly the access they need, while keeping sensitive actions protected.", "Ask your business a question and get a clear answer grounded in your own numbers.", "Manage your stock, track every transaction, understand your finances and grow with confidence."]
@@ -97,6 +102,44 @@ with sync_playwright() as p:
     check("null startup responses clear the skeleton and show a useful API error", "invalid response" in null_page.locator("#app").inner_text().lower() and null_page.locator(".boot-skeleton").count() == 0)
     null_page.close()
     desk = page(b, w=1440)
+    desk.locator(".dashboard-sales-table").wait_for()
+    desk.wait_for_function("document.querySelector('#dashboard-sales-body').innerText.includes('#S8')&&document.querySelector('#dashboard-revenue').innerText==='100.00'", timeout=3000)
+    title_box, search_box, actions_box = (desk.locator(selector).bounding_box() for selector in ("#pg h1", ".dashboard-search", ".dashboard-top-actions"))
+    check("dashboard top row has a larger overview and balanced search", title_box is not None and search_box is not None and actions_box is not None and abs((title_box["y"] + title_box["height"] / 2) - (search_box["y"] + search_box["height"] / 2)) < 5 and abs(actions_box["y"] - search_box["y"]) < 5 and actions_box["x"] > search_box["x"] and 430 < search_box["width"] <= 480 and desk.locator("#pg h1").evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)") >= 20 and desk.locator("#dashboard-help").count() == 1 and desk.locator("#dashboard-notifications").count() == 0 and desk.locator("#dashboard-account").count() == 0 and desk.locator(".tabs [data-v='dash']").inner_text() == "Dashboard")
+    check("Dashboard sidebar uses a grid icon and orange active marker", desk.locator('.side-nav [data-v="dash"] svg rect').count() == 4 and desk.locator('.side-nav [data-v="dash"]').evaluate("(e)=>getComputedStyle(e,'::before').backgroundColor==='rgb(249, 115, 22)'") and "radial-gradient" in desk.locator(".shell > aside").evaluate("(e)=>getComputedStyle(e).backgroundImage"))
+    check("welcome greeting is more prominent and dashboard assistant prompt is removed", desk.locator("#dashboard-greeting").evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)") > 21 and desk.locator("#qf").count() == 0 and desk.locator(".dashboard-kpi").count() == 4)
+    check("dashboard matches the reference layout with real KPIs, analytics and recent sales", desk.locator("#pg h1").inner_text() == "Overview" and desk.locator(".dashboard-kpi").count() == 4 and desk.locator(".dashboard-analytics").count() == 1 and desk.locator("#dashboard-sales-body tr").count() == 1 and desk.locator("#dashboard-orders").inner_text() == "1" and desk.locator("#dashboard-revenue").inner_text() == "100.00")
+    check("recent sales includes customer, category, item count and total", all(value in desk.locator("#dashboard-sales-body").inner_text() for value in ("#S8", "Ann", "Drinks", "1 item", "10.00")))
+    desk.fill("#dashboard-search", "Gadget")
+    check("dashboard search filters recent sales by product name", desk.locator("#dashboard-sales-body tr").count() == 1 and "Gadget" not in desk.locator("#dashboard-sales-body").inner_text())
+    desk.fill("#dashboard-search", "no matching order")
+    check("dashboard search has a useful empty state", "No sales match these filters." in desk.locator("#dashboard-sales-body").inner_text())
+    desk.fill("#dashboard-search", "")
+    desk.select_option("#dashboard-category", "Drinks")
+    check("recent sales category filter keeps matching rows", desk.locator("#dashboard-sales-body tr").count() == 1)
+    desk.select_option("#dashboard-status", "refunded")
+    check("recent sales status filter excludes nonmatching rows", "No sales match these filters." in desk.locator("#dashboard-sales-body").inner_text())
+    desk.select_option("#dashboard-status", "")
+    go(desk, "pos")
+    check("Sell screen shares the dashboard canvas and gradient product buttons", "radial-gradient" in desk.locator("#pg").evaluate("(e)=>getComputedStyle(e).backgroundImage") and "linear-gradient" in desk.locator("#cs").evaluate("(e)=>getComputedStyle(e).backgroundImage") and "linear-gradient" in desk.locator(".pi").first.evaluate("(e)=>getComputedStyle(e).backgroundImage"))
+    desk.fill("#q", "Gadget")
+    check("Sell screen search still filters products", desk.locator(".pi").count() == 1 and "Gadget" in desk.locator(".pi").inner_text())
+    go(desk, "money", "customers")
+    check("Money tabs and panels use the shared layered styling", "radial-gradient" in desk.locator("#pg").evaluate("(e)=>getComputedStyle(e).backgroundImage") and "linear-gradient" in desk.locator('.seg.tb button[aria-pressed=true]').evaluate("(e)=>getComputedStyle(e).backgroundImage") and "linear-gradient" in desk.locator(".kpi").evaluate("(e)=>getComputedStyle(e).backgroundImage"))
+    desk.click('[data-tb="sales"]')
+    check("Money tab navigation remains functional", desk.locator('[data-tb="sales"]').get_attribute("aria-pressed") == "true" and desk.locator("#sl").count() == 1)
+    go(desk, "products")
+    check("Products table and primary action use layered surfaces", "radial-gradient" in desk.locator("#pg").evaluate("(e)=>getComputedStyle(e).backgroundImage") and "linear-gradient" in desk.locator("#np").evaluate("(e)=>getComputedStyle(e).backgroundImage") and "linear-gradient" in desk.locator("#pg table").evaluate("(e)=>getComputedStyle(e).backgroundImage"))
+    desk.fill("#q", "Widget")
+    check("Products screen search remains functional", desk.locator("#pg tbody tr").count() == 1 and "Widget" in desk.locator("#pg tbody").inner_text())
+    go(desk, "stock")
+    desk.set_viewport_size({"width": 320, "height": 700})
+    check("Stock screen keeps the shared theme without mobile overflow", "radial-gradient" in desk.locator("#pg").evaluate("(e)=>getComputedStyle(e).backgroundImage") and desk.evaluate("document.documentElement.scrollWidth===innerWidth"))
+    desk.set_viewport_size({"width": 1440, "height": 900})
+    go(desk, "dash")
+    desk.set_viewport_size({"width": 320, "height": 700})
+    check("dashboard layout fits a 320px viewport while the sales table scrolls internally", desk.evaluate("document.documentElement.scrollWidth===innerWidth") and desk.locator(".dashboard-search").is_visible() and desk.locator(".dashboard-sales-scroll").evaluate("(e)=>e.scrollWidth>=e.clientWidth"))
+    desk.set_viewport_size({"width": 1440, "height": 900})
     check("signed-in app keeps the landing-page logo and favicon", desk.locator(".logo .brand-mark").count() >= 2 and "data:image/svg+xml" in desk.locator("link[rel='icon']").get_attribute("href") and desk.locator("link[rel='icon']").count() == 1)
     check("bottom-left account menu shows account and business", desk.locator(".account-toggle").get_attribute("aria-label") == "Account menu for a" and desk.locator(".account-copy").inner_text().endswith("O · Owner"))
     desk.click("#account-toggle")
@@ -126,7 +169,7 @@ with sync_playwright() as p:
     check("appearance preference applies the selected theme", desk.locator("html").get_attribute("data-theme") == "dark")
     check("dark theme keeps the sidebar dark", desk.locator(".shell > aside").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(23, 23, 23)" and desk.locator(".shell > aside").evaluate("(e)=>getComputedStyle(e).color") == "rgb(212, 212, 216)")
     desk.click("[data-settings-theme='light']")
-    check("light theme updates sidebar, navigation and account menu colors", desk.locator(".shell > aside").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(241, 245, 249)" and desk.locator(".shell > aside").evaluate("(e)=>getComputedStyle(e).color") == "rgb(51, 65, 85)" and desk.locator(".side-nav .nv[aria-current=page]").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(226, 232, 240)" and desk.locator(".org-switch").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)" and desk.locator(".account-menu").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)")
+    check("light theme updates sidebar, navigation and account menu colors", desk.locator(".shell > aside").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(241, 245, 249)" and desk.locator(".shell > aside").evaluate("(e)=>getComputedStyle(e).color") == "rgb(51, 65, 85)" and "linear-gradient" in desk.locator(".side-nav .nv[aria-current=page]").evaluate("(e)=>getComputedStyle(e).backgroundImage") and desk.locator(".side-nav .nv[aria-current=page]").evaluate("(e)=>getComputedStyle(e,'::before').backgroundColor") == "rgb(249, 115, 22)" and desk.locator(".org-switch").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)" and desk.locator(".account-menu").evaluate("(e)=>getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)")
     desk.click("[data-settings-theme='dark']")
     desk.click("[data-settings-tab='notifications']"); desk.uncheck("[data-settings-pref='debts']")
     check("notification preference is saved locally", desk.evaluate("JSON.parse(localStorage.getItem('ss-notif')).debts === false"))
@@ -152,7 +195,7 @@ with sync_playwright() as p:
     routes.click('.nv[data-v="products"]')
     check("sidebar navigation updates the route", routes.evaluate("location.pathname") == "/products" and routes.locator("#pg h1").inner_text() == "Products")
     routes.go_back(); routes.wait_for_timeout(250)
-    check("browser Back restores the previous screen", routes.evaluate("location.pathname") == "/dashboard" and routes.locator("#pg h1").inner_text() == "Dashboard")
+    check("browser Back restores the previous screen", routes.evaluate("location.pathname") == "/dashboard" and routes.locator("#pg h1").inner_text() == "Overview")
     routes.go_forward(); routes.wait_for_timeout(250)
     check("browser Forward restores the next screen", routes.evaluate("location.pathname") == "/products" and routes.locator("#pg h1").inner_text() == "Products")
     routes.click("#account-toggle"); routes.click("[data-account-upgrade]")
@@ -233,6 +276,10 @@ with sync_playwright() as p:
     last = [c for c in calls[n:] if c[1].endswith("/sales/")]
     check("cash + credit split sends the customer", bool(last) and '"customer":9' in last[0][2] and '{"method":"credit"}' in last[0][2], last)
     pg.evaluate("document.querySelector('#dg').close()"); go(pg, "team")
+    check("Team shares the dashboard canvas and gradient panel buttons", "radial-gradient" in pg.locator("#pg").evaluate("(e)=>getComputedStyle(e).backgroundImage") and pg.locator(".team-panel").count() == 4 and "linear-gradient" in pg.locator("#ivf button.p").evaluate("(e)=>getComputedStyle(e).backgroundImage"))
+    pg.set_viewport_size({"width": 320, "height": 700})
+    check("Team layout stacks cleanly on mobile without horizontal overflow", pg.evaluate("document.documentElement.scrollWidth===innerWidth") and pg.locator(".team-layout").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length===1"))
+    pg.set_viewport_size({"width": 1440, "height": 900})
     pg.select_option("#rr7", "manager"); pg.click("[data-ap='7']"); pg.wait_for_timeout(250)
     check("approve join request with role", any("join-requests/7/approve/" in c[1] and "manager" in c[2] for c in calls))
     pg.select_option("[data-ro='2']", "stock_controller"); pg.wait_for_timeout(250); pg.click("[data-st='2']"); pg.wait_for_timeout(250)
@@ -408,7 +455,10 @@ with sync_playwright() as p:
     net["verified"] = False; vp = page(b); net["verified"] = True
     check("unverified user sees the verify banner without marketing copy", "verify your email" in vp.inner_text("#vb").lower() and vp.locator(".verify-ticker").count() == 0)
     vp.click("#vr"); vp.wait_for_timeout(300)
-    check("resend sends a request and confirms", any("verify-email/resend/" in c[1] for c in calls) and "Verification email sent" in vp.inner_text("#vb"))
+    check("resend sends a request and confirms while keeping the banner available", any("verify-email/resend/" in c[1] for c in calls) and "Verification email sent" in vp.inner_text("#vb") and vp.locator("#vr").is_visible() and vp.locator("#vr").is_enabled())
+    net["resend_error"] = True; vp.click("#vr"); vp.wait_for_function("document.querySelector('#verify-status').textContent.includes('Please wait')", timeout=3000)
+    check("verification resend errors are shown and the user can retry", "Please wait before requesting another verification email." in vp.inner_text("#vb") and vp.locator("#vr").is_visible() and vp.locator("#vr").is_enabled())
+    net["resend_error"] = False
     vp.close()
     sp = page(b, qs="?invite=tok-abc"); check("signed-in user accepts the invite from the link", any("invitations/accept/" in c[1] and '"token":"tok-abc"' in c[2] for c in calls) and "You joined O." in sp.inner_text("#vb"))
     check("link parameters are removed from the address bar and storage", sp.evaluate("location.search") == "" and sp.evaluate("sessionStorage.getItem('ss-invite')") is None); sp.close()
@@ -427,16 +477,14 @@ with sync_playwright() as p:
     check("after signing in the invite is accepted automatically", any(c[0] == "invitations/accept/" and '"token":"tok-xyz"' in c[1] for c in ac) and "You joined O." in ip.inner_text("#vb") and ip.evaluate("sessionStorage.getItem('ss-invite')") is None, ac); ip.close()
     vk = b.new_page(viewport={"width": 375, "height": 700}); vk.route("**/api/**", sh); st["in"] = False; vk.goto("http://localhost:8765/app.html?verify=tok-v1"); vk.wait_for_timeout(500)
     check("verify link posts the token and tells the user", any(c[0] == "verify-email/" and '"token":"tok-v1"' in c[1] for c in ac) and "Email verified" in vk.inner_text(".aw") and vk.evaluate("location.search") == ""); vk.close()
-    # ---- assistant ----
+    # ---- dashboard assistant placement ----
     ap = page(b); go(ap, "dash")
-    ap.click("[data-q='0']"); ap.wait_for_timeout(400)
-    check("assistant shows the answer and the figures used", "Profit is 5.00." in ap.inner_text("#qa .ans") and "net profit 5.00" in ap.text_content("#qa .fu") and ap.locator("#qa details").count() == 1)
-    check("assistant text is shown as text, never as HTML", ap.locator("#qa .ans b").count() == 0 and "<b>not bold</b>" in ap.inner_text("#qa .ans"))
-    check("question went to the assistant endpoint", any(c[1].endswith("/assistant/") and "profit" in c[2] for c in calls))
-    ap.fill("#qi", "unset please"); ap.click("#qb"); ap.wait_for_timeout(300)
-    check("not-configured message is shown and the dashboard still works", "not set up yet" in ap.inner_text("#qa") and ap.locator(".kc").count() >= 5)
+    check("dashboard keeps the assistant prompt off the bottom of the page", ap.locator("#qf").count() == 0 and ap.locator(".dashboard-kpi").count() == 4 and ap.locator("#dashboard-chart").count() == 1)
+    ap.click("#dashboard-help")
+    ap.fill("#help-input", "Which products need restocking?")
+    ap.click("#help-send"); ap.get_by_text("Profit is 5.00.", exact=False).wait_for()
+    check("assistant remains available through the dashboard help icon", "net profit 5.00" in ap.text_content("#help-messages") and any(c[1].endswith("/assistant/") and "restocking" in c[2] for c in calls))
     ap.close()
-    cp = page(b, "cashier"); go(cp, "dash"); check("cashier has no assistant card", cp.locator("#qf").count() == 0); cp.close()
     # ---- offline selling ----
     net["mode"] = "ok"; calls.clear()
     op = page(b); go(op, "pos")
